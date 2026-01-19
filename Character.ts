@@ -1,4 +1,6 @@
+import { Object } from "./Object.ts";
 export class Character {
+
     intel : number;
     power : number;
     speed : number;
@@ -27,15 +29,32 @@ export class Character {
         return false
     }
     
-    heal = (obj : Object = "nothing") : boolean => {
-        if (obj = "nothing"){
+    heal = (obj : Object) : boolean => {
+        if (obj.name == ""){
             this.currHealth += 10
         } else {
-            this.currHealth += obj.use()
+            if (obj.type != "heal"){
+                console.error("L'objet utilisé n'est pas un objet aidant à la réparation ! Vous réparez votre système normalement")
+                this.currHealth += 10
+            } else {
+                this.currHealth += obj.use()
+            }
         }
         if (this.currHealth>this.maxHealth){
             this.currHealth = this.maxHealth
         }
         return true
     }
+
+    fire_wall = (obj : Object) : boolean => {
+        if (obj.type!="shield"){
+            return false
+        } else {
+            this.currHealth += obj.use()
+            return true
+        }
+    }
+
+    
+
 }

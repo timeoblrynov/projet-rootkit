@@ -1,13 +1,20 @@
 export class Object{
 
+    id : number;
+    name : string;
     price : number;
+    type : string;
+    value : number;
 
-    constructor (price : number = 0){
+    constructor (id : number , name : string = "", price : number = 0, type : string , value : number){
+        this.id = id
+        this.name = name
         this.price = price
+        this.type = type
+        this.value = value
     }
 
-    use = () : boolean =>{
-        //function directed by sub-class
-        return true
+    use = () : number =>{
+        return this.value
     }
 }

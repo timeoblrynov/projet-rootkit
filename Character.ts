@@ -21,6 +21,7 @@ export class Character {
 
     checkIsDead = () : boolean => {
         if (this.currHealth <= 0){
+            this.isDead = true
             return true
         }
         return false
@@ -35,5 +36,6 @@ export class Character {
         if (this.currHealth>this.maxHealth){
             this.currHealth = this.maxHealth
         }
+        return true
     }
 }

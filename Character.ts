@@ -48,6 +48,7 @@ export class Character {
 
     fire_wall = (obj : Object) : boolean => {
         if (obj.type!="shield"){
+            console.error("L'objet utilisé n'est pas un objet vous protégeant ! Vous ne vous protégez donc pas")
             return false
         } else {
             this.currHealth += obj.use()

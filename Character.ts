@@ -46,7 +46,7 @@ export class Character {
         return true
     }
 
-    fire_wall = (obj : Object) : boolean => {
+    fireWall = (obj : Object) : boolean => {
         if (obj.type!="shield"){
             console.error("L'objet utilisé n'est pas un objet vous protégeant ! Vous ne vous protégez donc pas")
             return false
@@ -56,6 +56,18 @@ export class Character {
         }
     }
 
-    
+    assault = (obj : Object) : number => {
+        if (obj.type!="virus"){
+            console.error("L'objet utilisé n'est pas un virus ! Vous lancez donc une attaque phising")
+            return 5
+        } else {
+            return obj.use()
+        }
+    }
 
+    takeDamage = (adv : Character) : boolean =>{
+        this.currHealth -= adv.assault()
+        this.checkIsDead()
+        return true
+    }
 }

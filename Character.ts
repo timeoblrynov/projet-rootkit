@@ -1,5 +1,6 @@
-import { Object } from "./Object.ts";
+import Objects from "./Object.ts";
 export default class Character {
+    name : string
 
     intel : number;
     power : number;
@@ -12,7 +13,8 @@ export default class Character {
 
     isDead : boolean = true;
 
-    constructor (intel : number, power : number, speed : number, spe : string, max_health : number){
+    constructor (name : string, intel : number, power : number, speed : number, spe : string, max_health : number){
+        this.name = name
         this.intel = intel
         this.power = power
         this.speed = speed
@@ -29,12 +31,12 @@ export default class Character {
         return false
     }
     
-    heal = (obj : Object) : boolean => {
+    heal = (obj : Objects) : boolean => {
         if (obj.name == ""){
             this.currHealth += 10
         } else {
             if (obj.type != "heal"){
-                console.error("L'objet utilisé n'est pas un objet aidant à la réparation ! Vous réparez votre système normalement")
+                console.error("This item is not a healing object ! You repair your system normaly")
                 this.currHealth += 10
             } else {
                 this.currHealth += obj.use()
@@ -46,9 +48,9 @@ export default class Character {
         return true
     }
 
-    fireWall = (obj : Object) : boolean => {
+    fireWall = (obj : Objects) : boolean => {
         if (obj.type!="shield"){
-            console.error("L'objet utilisé n'est pas un objet vous protégeant ! Vous ne vous protégez donc pas")
+            console.error("This item is not a protective item! You protect it normally.")
             return false
         } else {
             this.currHealth += obj.use()
@@ -56,9 +58,9 @@ export default class Character {
         }
     }
 
-    assault = (obj : Object) : number => {
+    assault = (obj : Objects) : number => {
         if (obj.type!="virus"){
-            console.error("L'objet utilisé n'est pas un virus ! Vous lancez donc une attaque phising")
+            console.error("This item is not a virus ! You use a phising attack")
             return 5
         } else {
             return obj.use()

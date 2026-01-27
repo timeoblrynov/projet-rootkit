@@ -1,5 +1,5 @@
 import { Object } from "./Object.ts";
-export class Character {
+export default class Character {
 
     intel : number;
     power : number;
@@ -65,9 +65,9 @@ export class Character {
         }
     }
 
-    takeDamage = (adv : Character) : boolean =>{
+    takeDamage = (damage : number) : boolean =>{
         
-        this.currHealth -= adv.assault()
+        this.currHealth -= damage
         this.checkIsDead()
         return true
     }

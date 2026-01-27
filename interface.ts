@@ -4,8 +4,10 @@ export class Game {
         red: `\x1b[31m${args.join(" ")}`,
         blue: `\x1b[34m${args.join(" ")}`,
         white: `\x1b[37m${args.join(" ")}`,
+        green: `\x1b[32m${args.join(" ")}`,
         bgRed: `\x1b[41m${args.join(" ")}\x1b[0m`,
         bgBlue: `\x1b[44m${args.join(" ")}\x1b[0m`,
+        bgGreen: `\x1b[42m${args.join(" ")}\x1b[0m`,
     });
 
     startText: string = `  
@@ -28,11 +30,15 @@ export class Game {
     input = "";
 
     help = `
-        ls : Utilisation : ls [OPTION]... [FICHIER]...
-        Afficher des renseignements sur les FICHIERs (du répertoire actuel par défaut).
+        Welcome to your hacker interface, you can do what you want if you have money !!!
+        But becarfule we're watching you :)
 
-        
-    
+        ls or l :
+        Usage: ls [OPTION]... [FILE]...
+        Display information about FILES (in the current directory by default).
+
+        clear or cls :
+        Usage: clear [options]
     `;
 
 
@@ -44,14 +50,17 @@ export class Game {
         while (true) {
             this.input = prompt(this.colorize("root@rootkit:~# ").white) as string;
             switch (this.input) {
+                case "l":
                 case "ls":
                     console.log(this.colorize("help.txt").black)
                     break;
                 case "help":
-                    console.log(this.colorize(this.help).black)
+                    console.log(this.colorize(this.help).white)
                     break;
-                case "c":
-
+                case "cls":
+                case "clear":
+                    console.clear()
+                    break;
                 default:
                     console.log(this.colorize(`${this.input} : command not found`).black)
 
@@ -60,15 +69,21 @@ export class Game {
     }
 
     dead() {
-        console.log("You are dead, your bad :(")
+        console.log(this.colorize("         WARNING !            ").bgRed)
+        console.log(this.colorize("You are dead, your bad :(").red)
+        console.log(this.colorize("         WARNING !            ").bgRed)
     }
 
     lose() {
-        console.log("You lose, your bad :(")
+        console.log(this.colorize("         WARNING !            ").bgRed)
+        console.log(this.colorize("You lose, your bad :(").red)
+        console.log(this.colorize("         WARNING !            ").bgRed)
     }
 
     win() {
-        console.log("You win, you are very strong :)")
+        console.log(this.colorize("         CONGRATULATION !            ").bgGreen)
+        console.log(this.colorize("You win, you are very strong :)").green)
+        console.log(this.colorize("         CONGRATULATION !            ").bgGreen)
     }
 }
 

@@ -14,7 +14,7 @@ const items = [
 ]
 
 export default class Team {
-    characterList: [];
+    characterList: Character[];
     btcAmount: number;
     objectList: [];
     inventoryWeight: number;
@@ -29,7 +29,7 @@ export default class Team {
     }
 
     showBitcoin = () => {
-        return Number(this.btcAmount)
+        return Number(this.btcAmount);
     }
 
     btcTransac = ( quantity: number, txType: string ) => {
@@ -38,9 +38,9 @@ export default class Team {
 
     canBuy = ( totalPrice: number ) => {
         if ( this.showBitcoin() >= totalPrice ) { 
-            return true 
+            return true;
         } else {
-            return false
+            return false;
         }
     }
 
@@ -53,5 +53,18 @@ export default class Team {
 
     Round (adv : Character){
         //fonction prise en charge par les classes enfants : TeamAdv et OurTeam
+    }
+
+    CheckIsDead (): boolean{
+        let count = 0;
+        for (let i = 0; i<this.characterList.length, i++; ){
+            if (this.characterList[i].checkIsDead()){
+                count++;
+            }
+        }
+        if (count === this.characterList.length){
+            return true;
+        }
+        return false;
     }
 }

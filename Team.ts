@@ -4,14 +4,15 @@ import { Items, Teams } from "./config.ts"
 
 export default class Team {
     // characterList: [];
+    teamId: number;
     btcAmount: number;
     isAdv: boolean;
     objectList: [];
     inventoryWeight: number;
     maxInventoryWeight: number;
 
-    constructor ( btcAmount: number, isAdv: boolean, objectList: [], inventoryWeight: number, maxInventoryWeight: number ) {
-        // this.characterList = characterList
+    constructor ( teamId: number, btcAmount: number, isAdv: boolean, objectList: [], inventoryWeight: number, maxInventoryWeight: number ) {
+        this.teamId = teamId
         this.btcAmount = btcAmount
         this.isAdv = isAdv
         this.objectList = objectList
@@ -21,7 +22,7 @@ export default class Team {
 
     showTeam = () => {
         let finalTeam = ""
-        Teams.map( (el) => (
+        Teams[this.teamId].character.map( (el) => (
             finalTeam += "- ", el, "\n"
         ))
         console.log("Voici votre équipe : \nfinalTeam");
@@ -43,14 +44,14 @@ export default class Team {
         }
     }
 
-    // Purchase = ( itemId: number, quantity: number ) => {
-    //     const finalPrice = Items[itemId].price * quantity
-    //     const canBuy = this.canBuy( finalPrice )
-    //     if ( canBuy ) {
-    //         this.btcTransac( finalPrice, "-")
-    //     }
-    // }
+    Purchase = ( itemId: number, quantity: number ) => {
+        const finalPrice = Items[itemId].price * quantity
+        const canBuy = this.canBuy( finalPrice )
+        if ( canBuy ) {
+            this.btcTransac( finalPrice, "-")
+        }
+    }
 }
 
-let team1 = new Team(15, false, [], 0.0, 15)
+let team1 = new Team(0, 15, false, [], 0.0, 15)
 console.log(team1.showTeam());

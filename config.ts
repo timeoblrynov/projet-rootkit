@@ -1,8 +1,31 @@
 export const Teams = [
     {
         id: 0,
-        character: ["Test1", "Test2", "Test3"],
         name: "",
+        isAdv: false,
+        character: [
+            {
+                id: 0,
+                name: "",
+                maxhealth: 200,
+                maxArmor: 0,
+                specialties: 0,
+            },
+            {
+                id: 1,
+                name: "",
+                maxhealth: 200,
+                maxArmor: 0,
+                specialties: 0,
+            },
+            {
+                id: 2,
+                name: "",
+                maxhealth: 200,
+                maxArmor: 0,
+                specialties: 0,
+            },
+        ],
         btcStart: 10,
         itemStart: [],
         maxWeightInventory: 10,
@@ -10,8 +33,31 @@ export const Teams = [
     },
     {
         id: 1,
-        character: ["Test1", "Test2", "Test3"],
         name: "",
+        isAdv: false,
+        character: [
+            {
+                id: 0,
+                name: "",
+                maxhealth: 200,
+                maxArmor: 0,
+                specialties: 0,
+            },
+            {
+                id: 1,
+                name: "",
+                maxhealth: 200,
+                maxArmor: 0,
+                specialties: 0,
+            },
+            {
+                id: 2,
+                name: "",
+                maxhealth: 200,
+                maxArmor: 0,
+                specialties: 0,
+            },
+        ],
         btcStart: 10,
         itemStart: [],
         maxWeightInventory: 10,
@@ -19,8 +65,31 @@ export const Teams = [
     },
     {
         id: 2,
-        character: ["Test1", "Test2", "Test3"],
         name: "",
+        isAdv: false,
+        character: [
+            {
+                id: 0,
+                name: "",
+                maxhealth: 200,
+                maxArmor: 0,
+                specialties: 0,
+            },
+            {
+                id: 1,
+                name: "",
+                maxhealth: 200,
+                maxArmor: 0,
+                specialties: 0,
+            },
+            {
+                id: 2,
+                name: "",
+                maxhealth: 200,
+                maxArmor: 0,
+                specialties: 0,
+            },
+        ],
         btcStart: 10,
         itemStart: [],
         maxWeightInventory: 10,
@@ -28,20 +97,27 @@ export const Teams = [
     },
 ]
 
+// Types : 
+// Items : 0 : Heal | 
+
 export const Items = [
     {
         id: 0,
-        name: "ozfe",
+        name: "Item 1",
         price: 2,
+        itemType: 0,
+        icon: "🗡️",
     },
     {
         id: 1,
-        name: "efnenkf",
+        name: "Item 2",
         price: 8,
+        icon: "🗡️",
     },
     {
         id: 2,
-        name: "ejfeknef",
+        name: "Item 3",
         price: 5,
+        icon: "🗡️",
     },
 ]

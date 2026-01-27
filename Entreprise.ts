@@ -14,17 +14,21 @@ export class Entreprise {
     }
 
     startFight(ourTeam : Team):boolean{
-        for (let i = 0 ; i>-1; i++){
+        let round = 0;
+        while (round<20){
             ourTeam.Round()
             if (ourTeam.checkIsDead){
-                Game.lose()
+                Game.lose();
                 return false
             }
             this.team.Round()
             if (this.team.checkIsDead){
-                Game.win()
+                Game.win();
                 return true
             }
+            round++
         }
+        console.log("You are to slow, "+ this.name + " kicked you out.")
+        return false
     }
 }

@@ -1,4 +1,4 @@
-export class Object{
+export default class Objects{
 
     id : number;
     name : string;

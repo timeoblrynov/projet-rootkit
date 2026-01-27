@@ -1,3 +1,5 @@
+import Character from "./Character.ts";
+
 const items = [
     {
         id: 0,
@@ -49,7 +51,7 @@ export default class Team {
         }
     }
 
-    Round (){
+    Round (adv : Character){
         //fonction prise en charge par les classes enfants : TeamAdv et OurTeam
     }
 }

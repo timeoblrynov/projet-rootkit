@@ -1,53 +1,56 @@
-const items = [
-    {
-        id: 0,
-        name: "Test",
-        price: 150,
-    },
-    {
-        id: 1,
-        name: "Test",
-        price: 150,
-    },
-]
+// Faire fonction qui vérifie si l'équipe est morte
+
+import { Items, Teams } from "./config.ts"
 
 export default class Team {
-    characterList: [];
+    // characterList: [];
     btcAmount: number;
     isAdv: boolean;
     objectList: [];
     inventoryWeight: number;
-    maxWeight: number;
+    maxInventoryWeight: number;
 
-    constructor ( characterList: [], btcAmount: number, isAdv: boolean, objectList: [], inventoryWeight: number, maxWeight: number ) {
-        this.characterList = characterList
+    constructor ( btcAmount: number, isAdv: boolean, objectList: [], inventoryWeight: number, maxInventoryWeight: number ) {
+        // this.characterList = characterList
         this.btcAmount = btcAmount
         this.isAdv = isAdv
         this.objectList = objectList
         this.inventoryWeight = inventoryWeight
-        this.maxWeight = maxWeight
+        this.maxInventoryWeight = maxInventoryWeight
     }
 
-    showBitcoin = () => {
+    showTeam = () => {
+        let finalTeam = ""
+        Teams.map( (el) => (
+            finalTeam += "- ", el, "\n"
+        ))
+        console.log("Voici votre équipe : \nfinalTeam");
+    }
+
+    get showBitcoin () {
         return Number(this.btcAmount)
     }
 
-    btcTransac = ( quantity: number, txType: string ) => {
-        txType === "+" ? this.btcAmount += quantity : console.log("Vous n'avez pas assez de btc !");
+    btcTransac ( quantity: number, txType: string ) {
+        txType === "+" ? this.btcAmount += quantity : this.btcAmount -= quantity;
     }
 
-    canBuy = ( totalPrice: number ) => {
-        if ( this.showBitcoin() >= totalPrice ) { 
-            return true 
+    canBuy ( totalPrice: number ) {
+        if ( this.showBitcoin >= totalPrice ) { 
+            return true
         } else {
             return false
         }
     }
 
-    Purchase = ( itemId: number, quantity: number ) => {
-        const finalPrice = this.canBuy(items[itemId].price * quantity
-        if ( finalPrice ) {
-            this.btcTransac( quantity, "-")
-        }
-    }
+    // Purchase = ( itemId: number, quantity: number ) => {
+    //     const finalPrice = Items[itemId].price * quantity
+    //     const canBuy = this.canBuy( finalPrice )
+    //     if ( canBuy ) {
+    //         this.btcTransac( finalPrice, "-")
+    //     }
+    // }
 }
+
+let team1 = new Team(15, false, [], 0.0, 15)
+console.log(team1.showTeam());

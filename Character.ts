@@ -66,6 +66,7 @@ export class Character {
     }
 
     takeDamage = (adv : Character) : boolean =>{
+        
         this.currHealth -= adv.assault()
         this.checkIsDead()
         return true

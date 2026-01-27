@@ -1,4 +1,4 @@
-import { interceptors } from "asset:///node/undici/index.d.ts";
+import Team from "./Team.ts"
 import { Character } from "./Character.ts";
 export class Entreprise {
     team : Team;

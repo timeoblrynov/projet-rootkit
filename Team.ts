@@ -14,15 +14,13 @@ const items = [
 export default class Team {
     characterList: [];
     btcAmount: number;
-    isAdv: boolean;
     objectList: [];
     inventoryWeight: number;
     maxWeight: number;
 
-    constructor ( characterList: [], btcAmount: number, isAdv: boolean, objectList: [], inventoryWeight: number, maxWeight: number ) {
+    constructor ( characterList: [], btcAmount: number, objectList: [], inventoryWeight: number, maxWeight: number ) {
         this.characterList = characterList
         this.btcAmount = btcAmount
-        this.isAdv = isAdv
         this.objectList = objectList
         this.inventoryWeight = inventoryWeight
         this.maxWeight = maxWeight
@@ -45,9 +43,13 @@ export default class Team {
     }
 
     Purchase = ( itemId: number, quantity: number ) => {
-        const finalPrice = this.canBuy(items[itemId].price * quantity
+        const finalPrice = this.canBuy(items[itemId].price * quantity);
         if ( finalPrice ) {
             this.btcTransac( quantity, "-")
         }
+    }
+
+    Round (){
+        //fonction prise en charge par les classes enfants : TeamAdv et OurTeam
     }
 }

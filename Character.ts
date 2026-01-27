@@ -23,7 +23,7 @@ export default class Character {
         this.currHealth = max_health
     }
 
-    checkIsDead = () : boolean => {
+    checkIsDead() : boolean {
         if (this.currHealth <= 0){
             this.isDead = true
             return true

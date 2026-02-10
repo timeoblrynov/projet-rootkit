@@ -1,13 +1,14 @@
 # Normes de Commit
 
 ## Pour les ajouts
-:memo: infos
+
+[ :memo: ] - infos
 
 ## Pour les mises à jour
-:rocket: infos
+[ :rocket: ] - infos
 
 ## Pour les corrections de bugs
-:bug: infos
+[ :bug: ] - infos
 
 ## Pour les modifications graphiques
-:art: infos
+[ :art: ] - infos

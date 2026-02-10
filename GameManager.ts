@@ -17,9 +17,12 @@ export class GameManager {
         }, this.time);
     }
 
-    generateRandomProba() {
-        const al = Math.random() * 10
-        console.log(Math.floor(al));
+    generateRandomProba(num : number) : number{
+        let result = 0
+        for (let i=0;i<num;i++){
+            result += Math.floor(Math.random())
+        }
+        return result
     }
 
     ChooseChara(liste : Character[]){

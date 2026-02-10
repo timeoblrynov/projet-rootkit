@@ -1,7 +1,8 @@
-import { Items } from "./config.ts"
+import { MarketItems } from "./infoMarket.ts";
+import Objects from "./Object.ts";
 
 type inv = {
-    item_id: number,
+    item: Objects,
     quantity: number,
 }
 
@@ -12,14 +13,23 @@ export default class Inventory {
 
     constructor(maxItems: number) {
         this.items = [],
-            this.numberItems = 0,
-            this.maxItems = maxItems
+        this.numberItems = 0,
+        this.maxItems = maxItems
     };
 
-    updateItem(type: "+" | "-", itemId: number, quantity: number) {
+    addRandomItem(quantity: number = 1) {
+        if (this.numberItems >= this.maxItems) return;
+
+        const randomIndex = Math.floor(Math.random() * MarketItems.length);
+        const randomItem = MarketItems[randomIndex];
+
+        this.updateItem("+", randomItem, quantity);
+    }
+
+    updateItem(type: "+" | "-", item: Objects, quantity: number) {
         if (quantity <= 0) return;
 
-        const index = this.items.findIndex(i => i.item_id === itemId);
+        const index = this.items.findIndex(i => i.item.id === item.id);
         if (type === "+") {
             if (index !== -1) {
                 this.items[index].quantity += quantity;
@@ -27,8 +37,8 @@ export default class Inventory {
                 if (this.numberItems >= this.maxItems) return;
 
                 this.items.push({
-                    item_id: itemId,
-                    quantity: quantity
+                    item,
+                    quantity
                 });
                 this.numberItems++;
             }
@@ -46,14 +56,15 @@ export default class Inventory {
     }
 
     showInventory() {
-        console.log("Voici votre inventaire :")
+        console.log("Voici votre inventaire :");
+
         if (this.items.length === 0) {
             console.log("Vous n'avez pour le moment aucun item !");
             return;
         }
-        this.items.forEach(v => { console.log(`- ${Items[v.item_id].icon} ${Items[v.item_id].name} x${v.quantity}`); });
+
+        this.items.forEach(v => {
+            console.log(`- [ ${v.item.icon} ] - ${v.item.name} x${v.quantity}`);
+        });
     }
 }
-
-const test = new Inventory(15);
-test.showInventory()

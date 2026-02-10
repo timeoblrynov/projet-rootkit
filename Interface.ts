@@ -27,6 +27,16 @@ export default class Game {
         bgGreen: `\x1b[42m${args.join(" ")}\x1b[0m`,
     });
 
+    inventory: Inventory;
+    money: Money;
+    darkweb: DarkWeb;
+
+    constructor() {
+        this.inventory = new Inventory(10)
+        this.money = new Money(100)
+        this.darkweb = new DarkWeb(this.inventory, this.money);
+    }
+
     startText: string = `  
         --------------------------------------------------------------------
 
@@ -298,42 +308,44 @@ export default class Game {
     }*/
 
     darkWebOn() {
-        // Ajouter la fonction d'Aymeric a la place de mon code que j'ai mis environ une 20 aine de minutes a coder, meme si je me sens un peu triste a l'idée mon travail ne sera pas entierement exploité je suis convaincue que tout cela contribura au developpement du projet.
-        console.clear()
-        console.log("\n---------------- DARKWEB ---------------")
-        // Récupérer les objets du darkweb
-        console.log("---------------------------------------------\n")
-        console.log("[1] : Objet 1")
-        console.log("[2] : Objet 2")
-        console.log("[0] : Exit \n")
-        this.targetItems = prompt(this.colorize("Choose a items : ").white) as string;
-        switch (this.inputItems) {
-            case "1":
-                console.log(`Items : ${this.targetItems}`)
-                break;
-            case "2":
-                console.log(`Items : ${this.targetItems}`)
-                break;
-            case "0":
-                this.terminal()
-                break;
-            default:
-                console.log(this.colorize(`[ERROR] : You have to choose an item !`).black)
+        let stay = true;
+
+        while (stay) {
+            console.log("\nBienvenue sur le darkweb !");
+            console.log("1 - Acheter un objet du darkweb");
+            console.log("2 - Vendre un objet du darkweb");
+            console.log("0 - Quitter le darkweb");
+
+            const input = prompt(this.colorize("Choisissez une action : ").white) as string;
+
+            switch (input) {
+                case "1":
+                    this.darkweb.buy();
+                    break;
+                case "2":
+                    this.darkweb.sell();
+                    break;
+                case "0":
+                    stay = false;
+                    break;
+                default:
+                    console.log(this.colorize("Choix invalide !").red);
+            }
         }
     }
 
-    progression(Health : number, isEnemy : boolean) {
+    progression(Health: number, isEnemy: boolean) {
         let progress = 0
         let progressBarre = ""
         console.log("YOUR LIFE : ")
-        while(100 !== progress) {
-            if (Health>progress){
+        while (100 !== progress) {
+            if (Health > progress) {
                 progressBarre += "■"
-            } else{
+            } else {
                 progressBarre += "□"
             }
             progress += 1
-        }        
+        }
         if (isEnemy) {
             console.log(this.colorize(progressBarre).blue)
             return

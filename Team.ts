@@ -20,7 +20,7 @@ export default class Team {
     objectList: Objects[];
     inventoryWeight: number;
 
-    constructor ( characterList: [], btcAmount: number, objectList: [], inventoryWeight: number, maxWeight: number ) {
+    constructor ( characterList: [], btcAmount: number, objectList: [], inventoryWeight: number ) {
         this.characterList = characterList
         this.btcAmount = btcAmount
         this.objectList = objectList

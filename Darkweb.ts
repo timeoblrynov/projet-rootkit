@@ -1,26 +1,27 @@
 import { Items } from "./config.ts";
+import { MarketItems } from "./infoMarket.ts";
 import Inventory from "./Inventory.ts";
 import Money from './moneyManagement.ts';
+import Objects from "./Object.ts";
 
 export default class DarkWeb {
     inventory: Inventory
     money: Money
 
-    constructor ( inventory: Inventory, money: Money ) {
+    constructor(inventory: Inventory, money: Money) {
         this.inventory = inventory
         this.money = money
     }
 
-    randomItem( maxItem: number ) {
-        const finalItems: number[] = []
+    randomItem(maxItem: number) {
+        const finalItems: Objects[] = []
 
         while (finalItems.length < maxItem) {
-            const generateId = Math.floor(Math.random() * Items.length)
+            const randomIndex = Math.floor(Math.random() * MarketItems.length)
+            const item = MarketItems[randomIndex];
 
-
-            if ( !finalItems.includes( generateId ) ) { finalItems.push(generateId) }
+            if (!finalItems.includes(item)) finalItems.push(item);
         }
-
         return finalItems
     }
 
@@ -30,41 +31,59 @@ export default class DarkWeb {
 
             console.log("Bienvenue sur le darkweb, voici les items actuellement disponibles :\n");
 
-            itemShop.forEach((id, index) => {
-                console.log(`[${index + 1}] | { ${Items[id].icon} } - ${Items[id].name} ( ${Items[id].price} btc )`)
+            console.log(`[0] - Retour`);
+            itemShop.forEach((item, index) => {
+                console.log(`[ ${index + 1} ] | { ${item.icon} } - ${item.name} ( ${item.price} btc )`)
             })
 
-            let userInput = Number(prompt("Veuillez choisir un item a acheter ( rentrer l'id ) ( 5 pour quittez le darkweb ! ) :"))
-            if ( userInput === 5 ) break;
-            userInput -= 1;
-            const itemId = itemShop[userInput];
+            const userInput = Number(prompt("Veuillez choisir un item a acheter ( rentrer l'id ) :"))
+            if (userInput === 0) break;
 
-            if ( itemId === undefined ) { console.log("Choix invalide !"); continue };
+            const itemIndex = userInput - 1
+            const item = itemShop[itemIndex];
 
-            const item = Items[itemId]
-            const paid = this.money.updateMoney("-", item.price);
+            if (!item) { console.log("Choix invalide !"); continue };
 
-            if (!paid) { console.log("Vous n'avez pas assez de bitcoin !"); continue }
+            const paid = this.money.updateMoney("-", item.price)
 
-            this.inventory.updateItem("+", item.id, 1);
+            if (!paid) { console.log("Vous n'avez pas assez de bitcoin !"); continue; }
+
+            this.inventory.updateItem("+", item, 1);
 
             console.log(`[ ${item.icon} ] - ${item.name} ajouté a votre inventaire !`);
         }
     }
 
+    sell() {
+        while (true) {
+            if (this.inventory.items.length === 0) {
+                console.log("Vous n'avez aucun item à vendre !");
+                break;
+            }
+
+            console.log("\nVoici vos items disponibles à la vente :\n");
+            this.inventory.items.forEach((invItem, index) => {
+                console.log(`[ ${index + 1} ] | { ${invItem.item.icon} } - ${invItem.item.name} ( ${invItem.item.price} btc ) x ${invItem.quantity}`);
+            });
+            console.log(`[ 0 ] - Retour`);
+
+            const userInput = Number(prompt("Quel item souhaitez-vous vendre ? "));
+            if (userInput === 0) break;
+
+            const itemIndex = userInput - 1;
+            const invItem = this.inventory.items[itemIndex];
+            if (!invItem) { console.log("Choix invalide !"); continue; }
+
+            this.inventory.updateItem("-", invItem.item, 1);
+            this.money.updateMoney("+", invItem.item.price);
+
+            console.log(`[ ${invItem.item.icon} ] - ${invItem.item.name} vendu pour ${invItem.item.price} btc !`);
+        }
+    }
+
     showStats() {
         console.log("Vous avez actuellement : ", this.money.currentMoney, " bitcoin(s) !\nVoici votre inventaire :\n");
-
-        this.inventory.items.map( (el) => (
-            console.log(`- Item ${Items[el.item_id].name} x${el.quantity}`)
-        ))
+        console.log("Voici votre inventaire :");
+        this.inventory.showInventory();
     }
 }
-
-const inventory = new Inventory(5);
-const money = new Money(15);
-const darkweb = new DarkWeb(inventory, money);
-
-darkweb.showStats();
-darkweb.buy();
-darkweb.showStats();

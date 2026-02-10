@@ -6,7 +6,7 @@ import Team from "./Team.ts";
 class InfoTeam{
 
     private _team : OurTeam = new OurTeam([],0,[],0,0);
-    private _teamAdv : Entreprise = new Entreprise(new Team([],0,[],0,0),0,"",0) 
+    private _teamAdv : Entreprise = new Entreprise(new Team([],0,[],0,0),0,"",0)
 
     public set init_teamT(Nom : string){
         const perso1 = new Character("Albert.E",90,85,20,"all",100);
@@ -77,6 +77,5 @@ class InfoTeam{
 
     public get teamAdv(){
         return this._teamAdv
-    } 
-
+    }
 }

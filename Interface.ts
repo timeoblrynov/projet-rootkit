@@ -31,8 +31,10 @@ export class Game {
     `;
 
     input = "";
-    inputVirus =" ";
+    inputVirus = " ";
+    inputItems = "";
     targetVirus = "";
+    targetItems = "";
 
     help = `
         Welcome to your hacker interface, you can do what you want if you have money !!!
@@ -56,6 +58,9 @@ export class Game {
 
         status :
         Usage: Watch the game status
+
+        darkweb : 
+        Usage: Enter in the darweb to buy somethings 
     `;
 
 
@@ -80,6 +85,9 @@ export class Game {
                     break;
                 case "virus":
                     this.virusOn()
+                    break;
+                case "darkweb":
+                    this.darkWebOn()
                     break;
                 case "exit":
                     return
@@ -124,7 +132,7 @@ export class Game {
 
     targetVirusOn() {
         console.log("\n---------------- YOUR TARGETS ---------------")
-        // Récuperer les targets
+        // Récupérer les targets
         console.log("---------------------------------------------\n")
         console.log("[1] : Target 1")
         console.log("[2] : Target 2")
@@ -142,6 +150,31 @@ export class Game {
                 break;
             default:
                 console.log(this.colorize(`[ERROR] : You have to choose a target !`).black)
+        }
+    }
+
+    darkWebOn() {
+        // Ajouter la fonction d'Aymeric a la place de mon code que j'ai mis environ une 20 aine de minutes a coder, meme si je me sens un peu triste a l'idée mon travail ne sera pas entierement exploité je suis convaincue que tout cela contribura au developpement du projet.
+        console.clear()
+        console.log("\n---------------- DARKWEB ---------------")
+        // Récupérer les objets du darkweb
+        console.log("---------------------------------------------\n")
+        console.log("[1] : Objet 1")
+        console.log("[2] : Objet 2")
+        console.log("[0] : Exit \n")
+        this.targetItems = prompt(this.colorize("Choose a items : ").white) as string;
+        switch (this.inputItems) {
+            case "1":
+                console.log(`Items : ${this.targetItems}`)
+                break;
+            case "2":
+                console.log(`Items : ${this.targetItems}`)
+                break;
+            case "0":
+                this.terminal()
+                break;
+            default:
+                console.log(this.colorize(`[ERROR] : You have to choose an item !`).black)
         }
     }
 

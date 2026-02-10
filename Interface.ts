@@ -4,6 +4,7 @@ import Team from "./Team.ts";
 import InfoTeam from "./infoTeam.ts";
 import InfoMarket from "./infoMarket.ts";
 import { Entreprise } from "./Entreprise.ts";
+import { stringify } from "node:querystring";
 
 export default class Game {
 
@@ -43,7 +44,9 @@ export default class Game {
     `;
 
     input = "";
-    inputVirus = " ";
+    inputAttacker = ""
+    inputVirus = "";
+    inputOppo = ""
     inputItems = "";
     targetVirus = "";
     targetItems = "";
@@ -127,6 +130,7 @@ export default class Game {
         }
         if (choice){
             console.log(this.colorize("Your choice is great").bgGreen)
+            this.startFight()
         }
     }
 
@@ -165,35 +169,58 @@ export default class Game {
         }
     }
 
-    virusOn() {
+    startFight() {
         console.clear()
-        console.log(this.colorize("Welcome to your virus interface !\n").bgRed)
-        console.log("---------------- YOUR VIRUS -----------------")
-        // Récuperer les virus
-        console.log("---------------------------------------------\n")
-        console.log("[1] : Virus 1")
-        console.log("[2] : Virus 2")
-        console.log("[0] : Exit \n")
-        this.inputVirus = prompt(this.colorize("Choose a virus : ").white) as string;
-        switch (this.inputVirus) {
-            case "1":
-                this.targetVirusOn()
-                console.clear()
-                break;
-            case "2":
-                this.targetVirusOn()
-                console.clear()
-                break;
-            case "0":
-                this.terminal()
-                break;
-            default:
-                console.log(this.colorize(`[ERROR] : You have to choose a virus !`).black)
+        console.log(this.colorize("Welcome to your attack interface !\n").bgRed)
 
+
+        console.log("---------------- YOUR ATTACKER -----------------")
+        for (let i=0;i<this.ourTeam.characterList.length;i++){
+            console.log(this.colorize(`${i+1}- ${this.ourTeam.characterList[i].name}`).white)
         }
+        console.log("---------------------------------------------\n")
+        this.inputAttacker = prompt(this.colorize("Choose an attacker : ").white) as string;
+
+        for (let k=0;k<this.ourTeam.characterList.length;k++){
+            if (String(k+1)===this.inputAttacker){
+
+
+                console.log("---------------- YOUR INVENTORY -----------------")
+                for (let z=0;z<this.ourTeam.objectList.length;z++){
+                    console.log(this.colorize(`${z+1}- ${this.ourTeam.objectList[z]}`))
+                }
+                console.log("---------------------------------------------\n")
+                this.inputVirus = prompt(this.colorize("Choose an object to attack, heal or defend: ").white) as string;
+
+                for (let j=0;j<this.ourTeam.objectList.length;j++){
+                    if (String(j+1)===this.inputVirus){
+
+
+                        console.log("---------------- YOUR OPPONENT -----------------")
+                        for (let x=0;x<this.teamAdv.team.characterList.length;x++){
+                            console.log(this.colorize(`${x+1}- ${this.teamAdv.team.characterList[x]}`))
+                        }
+                        console.log("---------------------------------------------\n")
+                        this.inputOppo = prompt(this.colorize("Choose an opponent: ").white) as string;
+
+                        for (let r=0;r<this.teamAdv.team.characterList.length;r++){
+                            if (String(r+1)===this.inputOppo){
+                                const damage = this.ourTeam.characterList[k].assault(this.ourTeam.objectList[j])
+                                this.teamAdv.team.characterList[r].takeDamage(damage)
+                            }
+                        }
+                        console.log(this.colorize("This opponent does not exist").yellow)
+                        break
+                    }
+                }
+                console.log(this.colorize("This object does not exist").yellow)
+                break
+            }
+        }
+        console.log(this.colorize("This attacker does not exist").yellow)
     }
 
-    targetVirusOn() {
+    /*targetVirusOn() {
         console.log("\n---------------- YOUR TARGETS ---------------")
         // Récupérer les targets
         console.log("---------------------------------------------\n")
@@ -214,7 +241,7 @@ export default class Game {
             default:
                 console.log(this.colorize(`[ERROR] : You have to choose a target !`).black)
         }
-    }
+    }*/
 
     darkWebOn() {
         // Ajouter la fonction d'Aymeric a la place de mon code que j'ai mis environ une 20 aine de minutes a coder, meme si je me sens un peu triste a l'idée mon travail ne sera pas entierement exploité je suis convaincue que tout cela contribura au developpement du projet.

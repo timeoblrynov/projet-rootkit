@@ -1,7 +1,8 @@
 import { MarketItems } from "./infoMarket.ts";
+import Objects from "./Object.ts";
 
 type inv = {
-    item_id: number,
+    item: Objects,
     quantity: number,
 }
 
@@ -12,8 +13,8 @@ export default class Inventory {
 
     constructor(maxItems: number) {
         this.items = [],
-            this.numberItems = 0,
-            this.maxItems = maxItems
+        this.numberItems = 0,
+        this.maxItems = maxItems
     };
 
     addRandomItem(quantity: number = 1) {
@@ -22,13 +23,13 @@ export default class Inventory {
         const randomIndex = Math.floor(Math.random() * MarketItems.length);
         const randomItem = MarketItems[randomIndex];
 
-        this.updateItem("+", randomItem.id, quantity);
+        this.updateItem("+", randomItem, quantity);
     }
 
-    updateItem(type: "+" | "-", itemId: number, quantity: number) {
+    updateItem(type: "+" | "-", item: Objects, quantity: number) {
         if (quantity <= 0) return;
 
-        const index = this.items.findIndex(i => i.item_id === itemId);
+        const index = this.items.findIndex(i => i.item.id === item.id);
         if (type === "+") {
             if (index !== -1) {
                 this.items[index].quantity += quantity;
@@ -36,8 +37,8 @@ export default class Inventory {
                 if (this.numberItems >= this.maxItems) return;
 
                 this.items.push({
-                    item_id: itemId,
-                    quantity: quantity
+                    item,
+                    quantity
                 });
                 this.numberItems++;
             }
@@ -63,15 +64,7 @@ export default class Inventory {
         }
 
         this.items.forEach(v => {
-            const item = MarketItems.find(m => m.id === v.item_id);
-            if (item) {
-                console.log(`- [ ${item.icon} ] - ${item.name} x${v.quantity}`);
-            } else {
-                console.log(`- Item inconnu (id:${v.item_id}) x${v.quantity}`);
-            }
+            console.log(`- [ ${v.item.icon} ] - ${v.item.name} x${v.quantity}`);
         });
     }
 }
-
-const test = new Inventory(15);
-test.showInventory()

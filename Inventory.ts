@@ -1,4 +1,3 @@
-import { Items } from "./config.ts"
 import { MarketItems } from "./infoMarket.ts";
 
 type inv = {

@@ -1,2 +1,6 @@
-// import GameManager from './GameManager.ts'
-// import DarkWeb form './DarkWeb.ts'
+import GameManager from './GameManager.ts'
+import Game from './Interface.ts'
+
+const gameOn = new Game()
+gameOn.start()
+gameOn.terminal()

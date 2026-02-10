@@ -53,5 +53,5 @@ export default class Team {
     }
 }
 
-let team1 = new Team(0, 15, false, [], 0.0, 15)
+const team1 = new Team(0, 15, false, [], 0.0, 15)
 console.log(team1.showTeam());

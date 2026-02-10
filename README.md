@@ -1,6 +1,7 @@
 # Normes de Commit
 
 ## Pour les ajouts
+
 [ :memo: ] - infos
 
 ## Pour les mises à jour

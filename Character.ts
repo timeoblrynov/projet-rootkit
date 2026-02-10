@@ -73,4 +73,5 @@ export default class Character {
         this.checkIsDead()
         return true
     }
+    
 }

@@ -1,2 +1,2 @@
-// import {GameManager, generateRandomProba} from './GameManager.ts'
-// import {GameManager, setTimerOn} from './GameManager.ts'
+// import GameManager from './GameManager.ts'
+// import DarkWeb form './DarkWeb.ts'

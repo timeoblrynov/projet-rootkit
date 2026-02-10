@@ -1,57 +1,70 @@
-// Faire fonction qui vérifie si l'équipe est morte
+import Character from "./Character.ts";
 
-import { Items, Teams } from "./config.ts"
+const items = [
+    {
+        id: 0,
+        name: "Test",
+        price: 150,
+    },
+    {
+        id: 1,
+        name: "Test",
+        price: 150,
+    },
+]
 
 export default class Team {
-    // characterList: [];
-    teamId: number;
+    characterList: Character[];
     btcAmount: number;
-    isAdv: boolean;
     objectList: [];
     inventoryWeight: number;
-    maxInventoryWeight: number;
+    maxWeight: number;
 
-    constructor ( teamId: number, btcAmount: number, isAdv: boolean, objectList: [], inventoryWeight: number, maxInventoryWeight: number ) {
-        this.teamId = teamId
+    constructor ( characterList: [], btcAmount: number, objectList: [], inventoryWeight: number, maxWeight: number ) {
+        this.characterList = characterList
         this.btcAmount = btcAmount
-        this.isAdv = isAdv
         this.objectList = objectList
         this.inventoryWeight = inventoryWeight
-        this.maxInventoryWeight = maxInventoryWeight
+        this.maxWeight = maxWeight
     }
 
-    showTeam = () => {
-        let finalTeam = ""
-        Teams[this.teamId].character.map( (el) => (
-            finalTeam += "- ", el, "\n"
-        ))
-        console.log("Voici votre équipe : \nfinalTeam");
+    showBitcoin = () => {
+        return Number(this.btcAmount);
     }
 
-    get showBitcoin () {
-        return Number(this.btcAmount)
+    btcTransac = ( quantity: number, txType: string ) => {
+        txType === "+" ? this.btcAmount += quantity : console.log("Vous n'avez pas assez de btc !");
     }
 
-    btcTransac ( quantity: number, txType: string ) {
-        txType === "+" ? this.btcAmount += quantity : this.btcAmount -= quantity;
-    }
-
-    canBuy ( totalPrice: number ) {
-        if ( this.showBitcoin >= totalPrice ) { 
-            return true
+    canBuy = ( totalPrice: number ) => {
+        if ( this.showBitcoin() >= totalPrice ) { 
+            return true;
         } else {
-            return false
+            return false;
         }
     }
 
     Purchase = ( itemId: number, quantity: number ) => {
-        const finalPrice = Items[itemId].price * quantity
-        const canBuy = this.canBuy( finalPrice )
-        if ( canBuy ) {
-            this.btcTransac( finalPrice, "-")
+        const finalPrice = this.canBuy(items[itemId].price * quantity);
+        if ( finalPrice ) {
+            this.btcTransac( quantity, "-")
         }
     }
-}
 
-const team1 = new Team(0, 15, false, [], 0.0, 15)
-console.log(team1.showTeam());
+    Round (adv : Character){
+        //fonction prise en charge par les classes enfants : TeamAdv et OurTeam
+    }
+
+    CheckIsDead (): boolean{
+        let count = 0;
+        for (let i = 0; i<this.characterList.length, i++; ){
+            if (this.characterList[i].checkIsDead()){
+                count++;
+            }
+        }
+        if (count === this.characterList.length){
+            return true;
+        }
+        return false;
+    }
+}

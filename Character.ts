@@ -1,53 +1,76 @@
+import Objects from "./Object.ts";
 export default class Character {
-    currentHealth: number;
-    maxHealth: number;
-    isDead: boolean;
-    brain: number;
-    power: number;
-    speed: number;
-    specialties: string;
+    name : string
 
-    constructor ( currentHealth: number, maxHealth: number, isDead: boolean, brain: number, power: number, speed: number, specialties: string  ) {
-        this.currentHealth = currentHealth;
-        this.maxHealth = maxHealth;
-        this.isDead = isDead;
-        this.brain = brain;
-        this.power = power;
-        this.speed = speed;
-        this.specialties = specialties;
+    intel : number;
+    power : number;
+    speed : number;
+
+    spe : string;
+
+    currHealth : number;
+    maxHealth : number;
+
+    isDead : boolean = true;
+
+    constructor (name : string, intel : number, power : number, speed : number, spe : string, max_health : number){
+        this.name = name
+        this.intel = intel
+        this.power = power
+        this.speed = speed
+        this.spe = spe
+        this.maxHealth = max_health
+        this.currHealth = max_health
     }
 
-    CheckIsDead = ( ) => {
-        if ( this.currentHealth <= 0 ) return true;
+    checkIsDead() : boolean {
+        if (this.currHealth <= 0){
+            this.isDead = true
+            return true
+        }
+        return false
     }
-
-    GetHealth = () => {
-        return Number(this.heal);
-    }
-
-    SetDead = () => {
-        this.isDead = true
-    }
-
-    heal = ( nbr: number, operation: string ) => {
-        if ( this.GetHealth() <= 0 ) { this.SetDead(); return };
-
-        if ( operation === "+" ) {
-            if ( ( this.currentHealth += nbr ) <= this.maxHealth ) {
-                this.currentHealth += nbr
-            } else {
-                this.currentHealth = 100;
-            }
+    
+    heal = (obj : Objects) : boolean => {
+        if (obj.name == ""){
+            this.currHealth += 10
         } else {
-            if ( ( this.currentHealth -= nbr ) > 0 ) {
-                this.currentHealth -= nbr
+            if (obj.type != "heal"){
+                console.error("This item is not a healing object ! You repair your system normaly")
+                this.currHealth += 10
             } else {
-                this.SetDead()
+                this.currHealth += obj.use()
             }
+        }
+        if (this.currHealth>this.maxHealth){
+            this.currHealth = this.maxHealth
+        }
+        return true
+    }
+
+    fireWall = (obj : Objects) : boolean => {
+        if (obj.type!="shield"){
+            console.error("This item is not a protective item! You protect it normally.")
+            return false
+        } else {
+            this.currHealth += obj.use()
+            return true
         }
     }
 
-    assault = () => {
+    assault = (obj : Objects) : number => {
+        if (obj.type!="virus"){
+            console.error("This item is not a virus ! You use a phising attack")
+            return 5
+        } else {
+            return obj.use()
+        }
+    }
 
+    takeDamage = (damage : number) : boolean =>{
+        
+        this.currHealth -= damage
+        this.checkIsDead()
+        return true
     }
 }

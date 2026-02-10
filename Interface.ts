@@ -169,7 +169,25 @@ export default class Game {
         }
     }
 
-    startFight() {
+    fight(){
+        let isWinner = "";
+        while (isWinner = ""){
+            this.oneRoundTeam()
+            if (this.teamAdv.team.CheckIsDead()){
+                this.win()
+            }
+            this.oneRoundAdv()
+            if (this.ourTeam.CheckIsDead()){
+                this.lose()
+            }
+        }
+    }
+
+    oneRoundAdv(){
+        
+    }
+
+    oneRoundTeam() {
         console.clear()
         console.log(this.colorize("Welcome to your attack interface !\n").bgRed)
 

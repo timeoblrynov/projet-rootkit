@@ -1,21 +1,21 @@
 import Character from "./Character.ts";
 import { Entreprise } from "./Entreprise.ts";
-import { OurTeam } from "./OurTeam.ts";
+import OurTeam from "./OurTeam.ts";
 import Team from "./Team.ts";
 
-class InfoTeam{
+export default class InfoTeam{
 
     private _team : OurTeam = new OurTeam([],0,[],0,0);
     private _teamAdv : Entreprise = new Entreprise(new Team([],0,[],0,0),0,"",0) 
 
-    public set init_teamT(Nom : string){
+    public set initTeamT(Nom : string){
         const perso1 = new Character("Albert.E",90,85,20,"all",100);
         this._team.characterList.push(perso1);
         this._team.btcAmount = 200;
         this._team.inventoryWeight = 5;
     }
 
-    public set init_teamA(Nom : string){
+    public set initTeamA(Nom : string){
         const perso1 = new Character("Nicolas.M",65,85,80,"heal",100);
         const perso2 = new Character("Stan.G",70,85,60,"att",100);
         const perso3 = new Character("Pedro.D",60,85,20,"def",100);
@@ -24,7 +24,7 @@ class InfoTeam{
         this._team.inventoryWeight = 10;
     }
 
-    public set init_teamR(Nom : string){
+    public set initTeamR(Nom : string){
         const perso1 = new Character("Antoine.K",65,85,80,"heal",100);
         const perso2 = new Character("Didier.H",70,85,60,"att",100);
         const perso3 = new Character("Nassim.I",60,85,20,"def",100);
@@ -35,7 +35,7 @@ class InfoTeam{
         this._team.inventoryWeight = 20;
     }
 
-    public get info_team(){
+    public get infoTeam(){
         return this._team
     }
 

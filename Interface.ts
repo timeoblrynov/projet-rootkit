@@ -1,6 +1,16 @@
 import { log } from "node:console";
+import OurTeam from "./OurTeam.ts";
+import Team from "./Team.ts";
+import InfoTeam from "./infoTeam.ts";
+import InfoMarket from "./infoMarket.ts";
+import { Entreprise } from "./Entreprise.ts";
 
 export default class Game {
+
+    ourTeam : Team = new Team([],0,[],0,0);
+    teamAdv : Entreprise = new Entreprise(new Team([],0,[],0,0),0,"",0);
+    infTeam : InfoTeam = new InfoTeam;
+    infItem : InfoMarket = new InfoMarket;
 
     colorize = (...args: any) => ({
         black: `\x1b[30m${args.join(" ")}`,
@@ -41,6 +51,9 @@ export default class Game {
     help = `
         Welcome to your hacker interface, you can do what you want if you have money !!!
         But becarfule we're watching you :)
+        
+        clear or cls :
+        Usage: clear [options]
 
         ls or l :
         Usage: ls [OPTION]... [FILE]...
@@ -49,20 +62,17 @@ export default class Game {
         help :
         Usage: View all the controls
 
-        clear or cls :
-        Usage: clear [options]
-
-        virus :
-        Usage: Enter in your virus interface to attack a target
-
-        exit :
-        Usage: Exit the game
-
-        status :
-        Usage: Watch the game status
+        nmap :
+        Usage: Choose which entreprise attack
 
         darkweb : 
         Usage: Enter in the darweb to buy somethings 
+        
+        status :
+        Usage: Watch the game status
+        
+        exit :
+        Usage: Exit the game
     `;
 
 
@@ -71,10 +81,53 @@ export default class Game {
     }
 
     chooseTeam(){
-        console.log("Vous pouvez choisir trois équipe différente :")
-        console.log("1- Un petit génie qui s'amuse")
-        console.log("2- Une équipe de hackers clandestins qui ont besoin d'argent pour survivre dans un pays en crise")
-        console.log("3- Un état dictatorial qui veut récupérer de l'argent")
+        console.log(this.colorize("Vous pouvez choisir trois équipe différente :").green);
+        console.log(this.colorize("1- Un petit génie qui s'amuse").green);
+        console.log(this.colorize("2- Une équipe de hackers clandestins qui ont besoin d'argent pour survivre dans un pays en crise").green);
+        console.log(this.colorize("3- Un état dictatorial qui veut récupérer de l'argent").green);
+        this.input = prompt(this.colorize("Votre choix ? : ").green) as string;
+        switch (this.input) {
+            case "1":
+                this.infTeam.initTeamT = "team solo";
+                this.ourTeam = this.infTeam.infoTeam
+            case "2":
+                this.infTeam.initTeamA = "team pauvre/smart";
+                this.ourTeam = this.infTeam.infoTeam
+            case "3":
+                this.infTeam.initTeamR = "team rich/dumb";
+                this.ourTeam = this.infTeam.infoTeam
+        }
+    }
+
+    chooseEntreprise(){
+        //lancer un choix de cible
+        let choice = false
+        console.log(this.colorize("Vous pouvez choisir trois entreprise à attaquer différente :").green);
+        console.log(this.colorize("1- Pare-Feuillage (Fleuriste)").green);
+        console.log(this.colorize("2- L'Intérêt Brut ᶠᵒʳᶜᵉ (Banque)").green);
+        console.log(this.colorize("3- Catcaclismisque (CAC40)").green);
+        this.input = prompt(this.colorize("Votre choix ? : ").green) as string;
+        switch (this.input) {
+            case "1":
+                this.infTeam.niv1 = "Pare-Feuillage";
+                this.teamAdv = this.infTeam.teamAdv
+                choice = true
+            case "2":
+                this.infTeam.niv1 = "Intérêt Brut ᶠᵒʳᶜᵉ";
+                this.teamAdv = this.infTeam.teamAdv
+                choice = true
+            case "3":
+                this.infTeam.niv1 = "Catcaclismisque";
+                this.teamAdv = this.infTeam.teamAdv
+                choice = true
+            default :
+                if (!choice){
+                    console.log(this.colorize("This entreprise is not a choice").yellow)
+                }
+        }
+        if (choice){
+            console.log(this.colorize("Your choice is great").bgGreen)
+        }
     }
 
     terminal() {
@@ -85,6 +138,7 @@ export default class Game {
                 case "ls":
                     console.log(this.colorize("help.txt").black)
                     break;
+                case "h":
                 case "help":
                     console.log(this.colorize(this.help).white)
                     break;
@@ -92,8 +146,8 @@ export default class Game {
                 case "clear":
                     console.clear()
                     break;
-                case "virus":
-                    this.virusOn()
+                case "nmap":
+                    this.chooseEntreprise()
                     break;
                 case "darkweb":
                     this.darkWebOn()

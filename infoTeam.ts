@@ -1,6 +1,6 @@
 import Character from "./Character.ts";
 import { Entreprise } from "./Entreprise.ts";
-import OurTeam from "./OurTeam.ts";
+import { OurTeam } from "./OurTeam.ts";
 import Team from "./Team.ts";
 
 class InfoTeam{

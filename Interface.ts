@@ -1,6 +1,7 @@
 import { log } from "node:console";
 
 export default class Game {
+
     colorize = (...args: any) => ({
         black: `\x1b[30m${args.join(" ")}`,
         red: `\x1b[31m${args.join(" ")}`,
@@ -67,6 +68,13 @@ export default class Game {
 
     start() {
         console.log(this.colorize(this.startText).red)
+    }
+
+    chooseTeam(){
+        console.log("Vous pouvez choisir trois équipe différente :")
+        console.log("1- Un petit génie qui s'amuse")
+        console.log("2- Une équipe de hackers clandestins qui ont besoin d'argent pour survivre dans un pays en crise")
+        console.log("3- Un état dictatorial qui veut récupérer de l'argent")
     }
 
     terminal() {

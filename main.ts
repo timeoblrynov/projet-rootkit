@@ -1,4 +1,4 @@
-import GameManager from './GameManager.ts'
+import { GameManager } from './GameManager.ts'
 import Game from './Interface.ts'
 
 const gameOn = new Game()

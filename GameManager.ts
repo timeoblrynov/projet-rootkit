@@ -58,7 +58,3 @@ export class GameManager {
         return liste[0]
     }
 }
-
-const virus = new GameManager(10, 5);
-virus.generateRandomProba();
-virus.setTimerOn();

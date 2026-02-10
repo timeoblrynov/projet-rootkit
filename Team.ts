@@ -1,4 +1,5 @@
 import Character from "./Character.ts";
+import Objects from "./Object.ts";
 
 const items = [
     {
@@ -16,7 +17,7 @@ const items = [
 export default class Team {
     characterList: Character[];
     btcAmount: number;
-    objectList: [];
+    objectList: Objects[];
     inventoryWeight: number;
 
     constructor ( characterList: [], btcAmount: number, objectList: [], inventoryWeight: number, maxWeight: number ) {
@@ -55,7 +56,7 @@ export default class Team {
 
     CheckIsDead (): boolean{
         let count = 0;
-        for (let i = 0; i<this.characterList.length, i++; ){
+        for (let i = 0; i < this.characterList.length; i++){
             if (this.characterList[i].checkIsDead()){
                 count++;
             }

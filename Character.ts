@@ -32,16 +32,16 @@ export default class Character {
     }
     
     heal = (obj : Objects) : boolean => {
-        if (obj.name == ""){
-            this.currHealth += 10
-        } else {
+        let baseHeal = 10
+        if (obj.name != ""){
             if (obj.type != "heal"){
                 console.error("This item is not a healing object ! You repair your system normaly")
-                this.currHealth += 10
             } else {
-                this.currHealth += obj.use()
+                baseHeal = obj.use()
             }
         }
+        const bonusHeal = Math.floor(this.intel * 0.3) + Math.floor(this.speed * 0.05)
+        this.currHealth += baseHeal + bonusHeal
         if (this.currHealth>this.maxHealth){
             this.currHealth = this.maxHealth
         }
@@ -52,19 +52,24 @@ export default class Character {
         if (obj.type!="shield"){
             console.error("This item is not a protective item! You protect it normally.")
             return false
-        } else {
-            this.currHealth += obj.use()
-            return true
         }
+        const bonusShield = Math.floor(this.intel * 0.2) + Math.floor(this.speed * 0.1)
+        this.currHealth += obj.use() + bonusShield
+        if (this.currHealth>this.maxHealth){
+            this.currHealth = this.maxHealth
+        }
+        return true
     }
 
-    assault = (obj : Objects) : number => {
-        if (obj.type!="virus"){
+    assault = (obj?: Objects) : number => {
+        let baseDamage = 5
+        if (!obj || obj.type!="virus"){
             console.error("This item is not a virus ! You use a phising attack")
-            return 5
         } else {
-            return obj.use()
+            baseDamage = obj.use()
         }
+        const bonusDamage = Math.floor(this.power * 0.3) + Math.floor(this.speed * 0.1) + Math.floor(this.intel * 0.05)
+        return Math.max(1, baseDamage + bonusDamage)
     }
 
     takeDamage = (damage : number) : boolean =>{

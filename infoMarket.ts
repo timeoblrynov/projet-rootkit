@@ -1,83 +1,15 @@
-import Objects from "./Object.ts"
-export default class InfoMarket {
-    
-    private _item : Objects = new Objects(-1,"",0,"",0)
+import Objects from "./Object.ts";
 
+export const MarketItems: Objects[] = [
+    new Objects(1, "Virus1", ":microbe:", 15, "virus", 30),
+    new Objects(2, "Virus2", ":microbe:", 25, "virus", 40),
+    new Objects(3, "Virus3", ":microbe:", 35, "virus", 60),
 
-    public get item(){
-        return this._item
-    }
+    new Objects(4, "Heal1", ":adhesive_bandage:", 15, "heal", 30),
+    new Objects(5, "Heal2", ":adhesive_bandage:", 25, "heal", 40),
+    new Objects(6, "Heal3", ":adhesive_bandage:", 35, "heal", 60),
 
-    public set virus1(Nom : string){
-        this._item.id = 1
-        this._item.name = Nom
-        this._item.price = 15
-        this._item.type = "virus"
-        this._item.value = 30
-    }
-
-    public set virus2(Nom : string){
-        this._item.id = 2
-        this._item.name = Nom
-        this._item.price = 25
-        this._item.type = "virus"
-        this._item.value = 40
-    }
-
-    public set virus3(Nom : string){
-        this._item.id = 3
-        this._item.name = Nom
-        this._item.price = 35
-        this._item.type = "virus"
-        this._item.value = 60
-    }
-
-    public set heal1(Nom : string){
-        this._item.id = 1
-        this._item.name = Nom
-        this._item.price = 15
-        this._item.type = "heal"
-        this._item.value = 30
-    }
-
-    public set heal2(Nom : string){
-        this._item.id = 2
-        this._item.name = Nom
-        this._item.price = 25
-        this._item.type = "heal"
-        this._item.value = 40
-    }
-
-    public set heal3(Nom : string){
-        this._item.id = 3
-        this._item.name = Nom
-        this._item.price = 35
-        this._item.type = "heal"
-        this._item.value = 60
-    }
-
-    public set def1(Nom : string){
-        this._item.id = 1
-        this._item.name = Nom
-        this._item.price = 15
-        this._item.type = "def"
-        this._item.value = 30
-    }
-
-    public set def2(Nom : string){
-        this._item.id = 2
-        this._item.name = Nom
-        this._item.price = 25
-        this._item.type = "def"
-        this._item.value = 40
-    }
-
-    public set def3(Nom : string){
-        this._item.id = 3
-        this._item.name = Nom
-        this._item.price = 35
-        this._item.type = "def"
-        this._item.value = 60
-    }
-
-}
+    new Objects(7, "Def1", ":crossed_swords:", 15, "def", 30),
+    new Objects(8, "Def2", ":crossed_swords:", 25, "def", 40),
+    new Objects(9, "Def3", ":crossed_swords:", 35, "def", 60),
+];

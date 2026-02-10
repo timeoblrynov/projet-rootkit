@@ -1,4 +1,5 @@
 import { Items } from "./config.ts"
+import { MarketItems } from "./infoMarket.ts";
 
 type inv = {
     item_id: number,
@@ -15,6 +16,15 @@ export default class Inventory {
             this.numberItems = 0,
             this.maxItems = maxItems
     };
+
+    addRandomItem(quantity: number = 1) {
+        if (this.numberItems >= this.maxItems) return;
+
+        const randomIndex = Math.floor(Math.random() * MarketItems.length);
+        const randomItem = MarketItems[randomIndex];
+
+        this.updateItem("+", randomItem.id, quantity);
+    }
 
     updateItem(type: "+" | "-", itemId: number, quantity: number) {
         if (quantity <= 0) return;
@@ -46,12 +56,21 @@ export default class Inventory {
     }
 
     showInventory() {
-        console.log("Voici votre inventaire :")
+        console.log("Voici votre inventaire :");
+
         if (this.items.length === 0) {
             console.log("Vous n'avez pour le moment aucun item !");
             return;
         }
-        this.items.forEach(v => { console.log(`- ${Items[v.item_id].icon} ${Items[v.item_id].name} x${v.quantity}`); });
+
+        this.items.forEach(v => {
+            const item = MarketItems.find(m => m.id === v.item_id);
+            if (item) {
+                console.log(`- [ ${item.icon} ] - ${item.name} x${v.quantity}`);
+            } else {
+                console.log(`- Item inconnu (id:${v.item_id}) x${v.quantity}`);
+            }
+        });
     }
 }
 

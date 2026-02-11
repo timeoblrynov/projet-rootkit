@@ -99,65 +99,66 @@ export default class Game {
     }
 
     chooseTeam(){
-        console.log(this.colorize("Vous pouvez choisir trois équipe différente :").green);
-        console.log(this.colorize("1- Un petit génie qui s'amuse").green);
-        console.log(this.colorize("2- Une équipe de hackers clandestins qui ont besoin d'argent pour survivre dans un pays en crise").green);
-        console.log(this.colorize("3- Un état dictatorial qui veut récupérer de l'argent").green);
-        this.input = prompt(this.colorize("Votre choix ? : ").green) as string;
-        switch (this.input) {
-            case "1":
+        while (true) {
+            console.log(this.colorize("Vous pouvez choisir trois équipe différente :").green);
+            console.log(this.colorize("1- Un petit génie qui s'amuse").green);
+            console.log(this.colorize("2- Une équipe de hackers clandestins qui ont besoin d'argent pour survivre dans un pays en crise").green);
+            console.log(this.colorize("3- Un état dictatorial qui veut récupérer de l'argent").green);
+            const choice = this.promptChoice("Votre choix ? : ", 3)
+            if (choice === null) {
+                continue
+            }
+            if (choice === 1) {
                 this.infTeam.initTeamT = "team solo";
                 this.ourTeam = this.infTeam.infoTeam
-                break
-            case "2":
+                return
+            }
+            if (choice === 2) {
                 this.infTeam.initTeamA = "team pauvre/smart";
                 this.ourTeam = this.infTeam.infoTeam
-                break
-            case "3":
+                return
+            }
+            if (choice === 3) {
                 this.infTeam.initTeamR = "team rich/dumb";
                 this.ourTeam = this.infTeam.infoTeam
-                break
+                return
+            }
         }
     }
 
     chooseEntreprise(){
         //lancer un choix de cible
-        let choice = false
-        console.log(this.colorize("Vous pouvez choisir trois entreprise à attaquer différente :").green);
-        console.log(this.colorize("1- Pare-Feuillage (Fleuriste)").green);
-        console.log(this.colorize("2- L'Intérêt Brut ᶠᵒʳᶜᵉ (Banque)").green);
-        console.log(this.colorize("3- Catcaclismisque (CAC40)").green);
-        this.input = prompt(this.colorize("Votre choix ? : ").green) as string;
-        switch (this.input) {
-            case "1":
+        while (true) {
+            console.log(this.colorize("Vous pouvez choisir trois entreprise à attaquer différente :").green);
+            console.log(this.colorize("1- Pare-Feuillage (Fleuriste)").green);
+            console.log(this.colorize("2- L'Intérêt Brut ᶠᵒʳᶜᵉ (Banque)").green);
+            console.log(this.colorize("3- Catcaclismisque (CAC40)").green);
+            const choice = this.promptChoice("Votre choix ? : ", 3)
+            if (choice === null) {
+                continue
+            }
+            if (choice === 1) {
                 this.infTeam.niv1 = "Pare-Feuillage";
-                this.teamAdv = this.infTeam.teamAdv
-                choice = true
-                break
-            case "2":
+            }
+            if (choice === 2) {
                 this.infTeam.niv2 = "Intérêt Brut ᶠᵒʳᶜᵉ";
-                this.teamAdv = this.infTeam.teamAdv
-                choice = true
-                break
-            case "3":
+            }
+            if (choice === 3) {
                 this.infTeam.niv3 = "Catcaclismisque";
-                this.teamAdv = this.infTeam.teamAdv
-                choice = true
-                break
-            default :
-                if (!choice){
-                    console.log(this.colorize("This entreprise is not a choice").yellow)
-                }
-        }
-        if (choice){
+            }
+            this.teamAdv = this.infTeam.teamAdv
             console.log(this.colorize("Your choice is great").bgGreen)
             this.fight()
+            return
         }
     }
 
     terminal() {
         while (true) {
             this.input = prompt(this.colorize("root@rootkit:~# ").white) as string;
+            if (!this.input || this.input.trim() === "") {
+                continue
+            }
             switch (this.input) {
                 case "l":
                 case "ls":
@@ -213,166 +214,168 @@ export default class Game {
 
     oneRoundAdv(){
         //ligne d'en dessous a compléter pour que l'adversaire attaque avec son objet de base
-        this.ourTeam.characterList[this.gameManager.generateRandomProba(this.ourTeam.characterList.length)].takeDamage(this.teamAdv.team.characterList[this.gameManager.generateRandomProba(this.teamAdv.team.characterList.length)].assault(this.teamAdv.team.objectList[0]))
+        if (this.ourTeam.characterList.length === 0 || this.teamAdv.team.characterList.length === 0) {
+            return
+        }
+        const targetIndex = this.gameManager.generateRandomProba(this.ourTeam.characterList.length)
+        const attackerIndex = this.gameManager.generateRandomProba(this.teamAdv.team.characterList.length)
+        const attacker = this.teamAdv.team.characterList[attackerIndex]
+        const target = this.ourTeam.characterList[targetIndex]
+        if (!attacker || !target) {
+            return
+        }
+        const baseObject = this.teamAdv.team.objectList[0]
+        target.takeDamage(attacker.assault(baseObject))
     }
 
     oneRoundTeam() {
-
+        const aliveAttackers = this.getAliveCharacters(this.ourTeam)
+        if (aliveAttackers.length === 0) {
+            console.log(this.colorize("No attackers available").yellow)
+            return
+        }
         console.log("---------------- YOUR ATTACKER -----------------")
-        for (let i=0;i<this.ourTeam.characterList.length;i++){
-            console.log(this.colorize(`${i+1}- ${this.ourTeam.characterList[i].name}`).white)
+        for (let i=0;i<aliveAttackers.length;i++){
+            console.log(this.colorize(`${i+1}- ${aliveAttackers[i].name}`).white)
         }
         console.log("---------------------------------------------\n")
-        this.inputAttacker = prompt(this.colorize("Choose an attacker : ").white) as string;
+        const attackerChoice = this.promptChoice("Choose an attacker : ", aliveAttackers.length)
+        if (attackerChoice === null) {
+            return
+        }
+        const attacker = aliveAttackers[attackerChoice - 1]
 
-        for (let k=0;k<this.ourTeam.characterList.length;k++){
-            if (String(k+1)===this.inputAttacker){
-                console.log("---------------- ACTION -----------------")
-                console.log(this.colorize("1- Attaquer").white)
-                console.log(this.colorize("2- Soigner").white)
-                console.log(this.colorize("3- Defendre").white)
-                console.log("---------------------------------------------\n")
-                const action = prompt(this.colorize("Choose an action: ").white) as string;
+        console.log("---------------- ACTION -----------------")
+        console.log(this.colorize("1- Attaquer").white)
+        console.log(this.colorize("2- Soigner").white)
+        console.log(this.colorize("3- Defendre").white)
+        console.log("---------------------------------------------\n")
+        const actionChoice = this.promptChoice("Choose an action: ", 3)
+        if (actionChoice === null) {
+            return
+        }
 
-                if (action === "1") {
-                    console.log("---------------- YOUR OPPONENT -----------------")
-                    for (let x=0;x<this.teamAdv.team.characterList.length;x++){
-                        console.log(this.colorize(`${x+1}- ${this.teamAdv.team.characterList[x].name}`).white)
-                    }
-                    console.log("---------------------------------------------\n")
-                    this.inputOppo = prompt(this.colorize("Choose an opponent: ").white) as string;
-
-                    for (let r=0;r<this.teamAdv.team.characterList.length;r++){
-                        if (String(r+1)===this.inputOppo){
-                            const virusItems = this.inventory.items.filter((invItem) => invItem.item.type === "virus")
-                            if (virusItems.length === 0) {
-                                const damage = this.ourTeam.characterList[k].assault()
-                                const target = this.teamAdv.team.characterList[r]
-                                const wasAlive = target.currHealth > 0
-                                target.takeDamage(damage)
-                                this.awardBountyIfDefeated(wasAlive, target)
-                                return
-                            }
-                            console.log("---------------- VIRUS INVENTORY -----------------")
-                            for (let z=0;z<virusItems.length;z++){
-                                const invItem = virusItems[z]
-                                console.log(this.colorize(`${z+1}- ${invItem.item.name} x${invItem.quantity}`))
-                            }
-                            console.log("---------------------------------------------\n")
-                            const inputVirus = prompt(this.colorize("Choose a virus: ").white) as string;
-                            for (let j=0;j<virusItems.length;j++){
-                                if (String(j+1)===inputVirus){
-                                    const selectedObject = virusItems[j].item
-                                    const damage = this.ourTeam.characterList[k].assault(selectedObject)
-                                    const target = this.teamAdv.team.characterList[r]
-                                    const wasAlive = target.currHealth > 0
-                                    target.takeDamage(damage)
-                                    this.awardBountyIfDefeated(wasAlive, target)
-                                    this.inventory.updateItem("-", selectedObject, 1)
-                                    return
-                                }
-                            }
-                            console.log(this.colorize("This virus does not exist").yellow)
-                            return
-                        }
-                    }
-                    console.log(this.colorize("This opponent does not exist").yellow)
-                    return
-                }
-
-                if (action === "2") {
-                    const healItems = this.inventory.items.filter((invItem) => invItem.item.type === "heal")
-                    let selectedObject: (typeof healItems[number] | undefined)
-                    if (healItems.length > 0) {
-                        console.log("---------------- HEAL ITEMS -----------------")
-                        for (let z=0;z<healItems.length;z++){
-                            const invItem = healItems[z]
-                            console.log(this.colorize(`${z+1}- ${invItem.item.name} x${invItem.quantity}`))
-                        }
-                        console.log("---------------------------------------------\n")
-                        const inputHealItem = prompt(this.colorize("Choose a healing item (or press Enter to use basic heal): ").white) as string;
-                        if (inputHealItem.trim() !== "") {
-                            for (let j=0;j<healItems.length;j++){
-                                if (String(j+1)===inputHealItem){
-                                    selectedObject = healItems[j]
-                                }
-                            }
-                            if (!selectedObject) {
-                                console.log(this.colorize("This healing item does not exist").yellow)
-                                return
-                            }
-                        }
-                    }
-                    console.log("---------------- HEAL TARGET -----------------")
-                    for (let h=0;h<this.ourTeam.characterList.length;h++){
-                        console.log(this.colorize(`${h+1}- ${this.ourTeam.characterList[h].name}`).white)
-                    }
-                    console.log("---------------------------------------------\n")
-                    const inputHeal = prompt(this.colorize("Choose an ally to heal: ").white) as string;
-                    for (let h=0;h<this.ourTeam.characterList.length;h++){
-                        if (String(h+1)===inputHeal){
-                            if (selectedObject) {
-                                this.ourTeam.characterList[h].heal(selectedObject.item)
-                                this.inventory.updateItem("-", selectedObject.item, 1)
-                            } else {
-                                this.ourTeam.characterList[h].heal()
-                            }
-                            return
-                        }
-                    }
-                    console.log(this.colorize("This ally does not exist").yellow)
-                    return
-                }
-
-                if (action === "3") {
-                    const defItems = this.inventory.items.filter((invItem) => invItem.item.type === "def" || invItem.item.type === "shield")
-                    let selectedObject: (typeof defItems[number] | undefined)
-                    if (defItems.length > 0) {
-                        console.log("---------------- DEFENSE ITEMS -----------------")
-                        for (let z=0;z<defItems.length;z++){
-                            const invItem = defItems[z]
-                            console.log(this.colorize(`${z+1}- ${invItem.item.name} x${invItem.quantity}`))
-                        }
-                        console.log("---------------------------------------------\n")
-                        const inputDefItem = prompt(this.colorize("Choose a defense item (or press Enter to use basic defense): ").white) as string;
-                        if (inputDefItem.trim() !== "") {
-                            for (let j=0;j<defItems.length;j++){
-                                if (String(j+1)===inputDefItem){
-                                    selectedObject = defItems[j]
-                                }
-                            }
-                            if (!selectedObject) {
-                                console.log(this.colorize("This defense item does not exist").yellow)
-                                return
-                            }
-                        }
-                    }
-                    console.log("---------------- DEFENSE TARGET -----------------")
-                    for (let h=0;h<this.ourTeam.characterList.length;h++){
-                        console.log(this.colorize(`${h+1}- ${this.ourTeam.characterList[h].name}`).white)
-                    }
-                    console.log("---------------------------------------------\n")
-                    const inputDef = prompt(this.colorize("Choose an ally to defend: ").white) as string;
-                    for (let h=0;h<this.ourTeam.characterList.length;h++){
-                        if (String(h+1)===inputDef){
-                            if (selectedObject) {
-                                this.ourTeam.characterList[h].fireWall(selectedObject.item)
-                                this.inventory.updateItem("-", selectedObject.item, 1)
-                            } else {
-                                this.ourTeam.characterList[h].fireWall()
-                            }
-                            return
-                        }
-                    }
-                    console.log(this.colorize("This ally does not exist").yellow)
-                    return
-                }
-
-                console.log(this.colorize("This action does not exist").yellow)
+        if (actionChoice === 1) {
+            const aliveOpponents = this.getAliveCharacters(this.teamAdv.team)
+            if (aliveOpponents.length === 0) {
+                console.log(this.colorize("No opponents available").yellow)
                 return
             }
+            console.log("---------------- YOUR OPPONENT -----------------")
+            for (let x=0;x<aliveOpponents.length;x++){
+                console.log(this.colorize(`${x+1}- ${aliveOpponents[x].name}`).white)
+            }
+            console.log("---------------------------------------------\n")
+            const opponentChoice = this.promptChoice("Choose an opponent: ", aliveOpponents.length)
+            if (opponentChoice === null) {
+                return
+            }
+            const target = aliveOpponents[opponentChoice - 1]
+
+            const virusItems = this.inventory.items.filter((invItem) => invItem.item.type === "virus")
+            if (virusItems.length === 0) {
+                const damage = attacker.assault()
+                const wasAlive = target.currHealth > 0
+                target.takeDamage(damage)
+                this.awardBountyIfDefeated(wasAlive, target)
+                return
+            }
+            console.log("---------------- VIRUS INVENTORY -----------------")
+            for (let z=0;z<virusItems.length;z++){
+                const invItem = virusItems[z]
+                console.log(this.colorize(`${z+1}- ${invItem.item.name} x${invItem.quantity}`))
+            }
+            console.log("---------------------------------------------\n")
+            const virusChoice = this.promptChoice("Choose a virus: ", virusItems.length)
+            if (virusChoice === null) {
+                return
+            }
+            const selectedObject = virusItems[virusChoice - 1].item
+            const damage = attacker.assault(selectedObject)
+            const wasAlive = target.currHealth > 0
+            target.takeDamage(damage)
+            this.awardBountyIfDefeated(wasAlive, target)
+            this.inventory.updateItem("-", selectedObject, 1)
+            return
         }
-        console.log(this.colorize("This attacker does not exist").yellow)
+
+        if (actionChoice === 2) {
+            const healItems = this.inventory.items.filter((invItem) => invItem.item.type === "heal")
+            let selectedObject: (typeof healItems[number] | undefined)
+            if (healItems.length > 0) {
+                console.log("---------------- HEAL ITEMS -----------------")
+                for (let z=0;z<healItems.length;z++){
+                    const invItem = healItems[z]
+                    console.log(this.colorize(`${z+1}- ${invItem.item.name} x${invItem.quantity}`))
+                }
+                console.log("---------------------------------------------\n")
+                const healChoice = this.promptChoice("Choose a healing item (or press Enter to use basic heal): ", healItems.length, true)
+                if (healChoice !== null) {
+                    selectedObject = healItems[healChoice - 1]
+                }
+            }
+            const aliveAllies = this.getAliveCharacters(this.ourTeam)
+            if (aliveAllies.length === 0) {
+                console.log(this.colorize("No allies available").yellow)
+                return
+            }
+            console.log("---------------- HEAL TARGET -----------------")
+            for (let h=0;h<aliveAllies.length;h++){
+                console.log(this.colorize(`${h+1}- ${aliveAllies[h].name}`).white)
+            }
+            console.log("---------------------------------------------\n")
+            const allyChoice = this.promptChoice("Choose an ally to heal: ", aliveAllies.length)
+            if (allyChoice === null) {
+                return
+            }
+            const target = aliveAllies[allyChoice - 1]
+            if (selectedObject) {
+                target.heal(selectedObject.item)
+                this.inventory.updateItem("-", selectedObject.item, 1)
+            } else {
+                target.heal()
+            }
+            return
+        }
+
+        if (actionChoice === 3) {
+            const defItems = this.inventory.items.filter((invItem) => invItem.item.type === "def" || invItem.item.type === "shield")
+            let selectedObject: (typeof defItems[number] | undefined)
+            if (defItems.length > 0) {
+                console.log("---------------- DEFENSE ITEMS -----------------")
+                for (let z=0;z<defItems.length;z++){
+                    const invItem = defItems[z]
+                    console.log(this.colorize(`${z+1}- ${invItem.item.name} x${invItem.quantity}`))
+                }
+                console.log("---------------------------------------------\n")
+                const defChoice = this.promptChoice("Choose a defense item (or press Enter to use basic defense): ", defItems.length, true)
+                if (defChoice !== null) {
+                    selectedObject = defItems[defChoice - 1]
+                }
+            }
+            const aliveAllies = this.getAliveCharacters(this.ourTeam)
+            if (aliveAllies.length === 0) {
+                console.log(this.colorize("No allies available").yellow)
+                return
+            }
+            console.log("---------------- DEFENSE TARGET -----------------")
+            for (let h=0;h<aliveAllies.length;h++){
+                console.log(this.colorize(`${h+1}- ${aliveAllies[h].name}`).white)
+            }
+            console.log("---------------------------------------------\n")
+            const allyChoice = this.promptChoice("Choose an ally to defend: ", aliveAllies.length)
+            if (allyChoice === null) {
+                return
+            }
+            const target = aliveAllies[allyChoice - 1]
+            if (selectedObject) {
+                target.fireWall(selectedObject.item)
+                this.inventory.updateItem("-", selectedObject.item, 1)
+            } else {
+                target.fireWall()
+            }
+            return
+        }
     }
 
     /*targetVirusOn() {
@@ -471,6 +474,29 @@ export default class Game {
         const reward = Math.max(5, this.teamAdv.difficulty * 5)
         this.ourTeam.btcAmount += reward
         console.log(this.colorize(`Bounty earned: +${reward} btc`).green)
+    }
+
+    private getAliveCharacters(team: Team): Character[] {
+        return team.characterList.filter((character) => character.currHealth > 0)
+    }
+
+    private promptChoice(message: string, max: number, allowEmpty: boolean = false): number | null {
+        while (true) {
+            const raw = prompt(this.colorize(message).white)
+            if (raw === null) {
+                return null
+            }
+            const trimmed = raw.trim()
+            if (allowEmpty && trimmed === "") {
+                return null
+            }
+            const parsed = Number(trimmed)
+            if (!Number.isInteger(parsed) || parsed < 1 || parsed > max) {
+                console.log(this.colorize("Invalid choice").yellow)
+                continue
+            }
+            return parsed
+        }
     }
 
     waitForRound() {

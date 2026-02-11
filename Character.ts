@@ -109,10 +109,14 @@ export default class Character {
     }
 
     takeDamage = (damage : number) : boolean =>{
+        const wasAlive = this._currHealth > 0
         const mitigated = Math.max(0, damage - this._shieldPoints)
         this._shieldPoints = Math.max(0, this._shieldPoints - damage)
         this._currHealth -= mitigated
         this.checkIsDead()
+        if (wasAlive && this._currHealth <= 0) {
+            console.log(`${this._name} is dead.`)
+        }
         return true
     }
     

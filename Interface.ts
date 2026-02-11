@@ -1,10 +1,8 @@
 // deno-lint-ignore-file no-fallthrough no-cond-assign
-import { log } from "node:console";
 import Team from "./Team.ts";
 import Character from "./Character.ts";
 import InfoTeam from "./infoTeam.ts";
 import { Entreprise } from "./Entreprise.ts";
-import { stringify } from "node:querystring";
 import { GameManager } from "./GameManager.ts";
 import Inventory from "./Inventory.ts";
 import Money from "./moneyManagement.ts";

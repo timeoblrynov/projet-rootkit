@@ -1,4 +1,5 @@
 import Objects from "./Object.ts";
+
 export default class Character {
     private _name : string
 

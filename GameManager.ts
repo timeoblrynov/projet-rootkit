@@ -1,7 +1,3 @@
-import { loadEnvFile } from "node:process";
-import Character from "./Character.ts";
-import Objects from "./Object.ts";
-
 export class GameManager {
     private number : number; // The max number
     private time : number; // In Second

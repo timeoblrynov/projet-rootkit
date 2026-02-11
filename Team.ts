@@ -1,19 +1,6 @@
 import Character from "./Character.ts";
 import Objects from "./Object.ts";
 
-const items = [
-    {
-        id: 0,
-        name: "Test",
-        price: 150,
-    },
-    {
-        id: 1,
-        name: "Test",
-        price: 150,
-    },
-]
-
 export default class Team {
     private _characterList: Character[];
     private _btcAmount: number;

@@ -1,6 +1,5 @@
 import Team from "./Team.ts"
-import  Character  from "./Character.ts";
-import { EventEmitter } from "node:stream";
+
 export class Entreprise {
     private _team : Team;
     private _difficulty : number; // difficulté sur 10

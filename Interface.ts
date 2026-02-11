@@ -1,7 +1,6 @@
 import DarkWeb from './Darkweb.ts';
 import Inventory from './Inventory.ts';
 import Money from './moneyManagement.ts';
-import { loadStateSync, restoreInventoryFromSaved } from './storage.ts';
 
 export default class Game {
 
@@ -25,19 +24,7 @@ export default class Game {
         this.inventory = new Inventory(10)
         this.money = new Money(100)
         this.darkweb = new DarkWeb(this.inventory, this.money);
-        // try to restore saved state if present (synchronous)
-        try {
-            const saved = loadStateSync();
-            if (saved) {
-                this.money.currentMoney = saved.money;
-                const restored = restoreInventoryFromSaved(saved.items);
-                // clear current inventory and restore
-                this.inventory.items = restored as any;
-                this.inventory.numberItems = this.inventory.items.length;
-            }
-        } catch {
-            // ignore if run without permissions or file missing
-        }
+        // no persistence: starting with default money and empty inventory
     }
 
     startText: string = `  

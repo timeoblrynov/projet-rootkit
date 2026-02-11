@@ -6,8 +6,8 @@ import Objects from "./Object.ts";
 
 export default class InfoTeam{
 
-    private _team : OurTeam = new OurTeam([],0,[],0,0);
-    private _teamAdv : Entreprise = new Entreprise(new Team([],0,[],0,0),0,"",0)
+    private _team : OurTeam = new OurTeam([],0,[],0);
+    private _teamAdv : Entreprise = new Entreprise(new Team([],0,[],0),0,"",0)
 
     public set initTeamT(Nom : string){
         const perso1 = new Character("Albert.E",80,75,70,"all",120);

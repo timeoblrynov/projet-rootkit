@@ -3,8 +3,8 @@ import Character from "./Character.ts";
 import Objects from "./Object.ts";
 
 export class GameManager {
-    number : number; // The max number
-    time : number; // In Second
+    private number : number; // The max number
+    private time : number; // In Second
 
     constructor(number : number, time : number) {
         this.number = number;

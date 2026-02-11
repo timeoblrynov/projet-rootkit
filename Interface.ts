@@ -12,12 +12,11 @@ import Money from "./moneyManagement.ts";
 import DarkWeb from "./Darkweb.ts";
 
 export default class Game {
+    private ourTeam : Team = new Team([],0,[],0);
+    private teamAdv : Entreprise = new Entreprise(new Team([],0,[],0),0,"",0);
+    private infTeam : InfoTeam = new InfoTeam;
 
-    ourTeam : Team = new Team([],0,[],0,0);
-    teamAdv : Entreprise = new Entreprise(new Team([],0,[],0,0),0,"",0);
-    infTeam : InfoTeam = new InfoTeam;
-
-    colorize = (...args: any) => ({
+    private colorize = (...args: any) => ({
         black: `\x1b[30m${args.join(" ")}`,
         red: `\x1b[31m${args.join(" ")}`,
         blue: `\x1b[34m${args.join(" ")}`,
@@ -29,9 +28,9 @@ export default class Game {
         bgGreen: `\x1b[42m${args.join(" ")}\x1b[0m`,
     });
 
-    inventory: Inventory;
-    money: Money;
-    darkweb: DarkWeb;
+    private inventory: Inventory;
+    private money: Money;
+    private darkweb: DarkWeb;
 
     constructor() {
         this.inventory = new Inventory(10)
@@ -39,7 +38,7 @@ export default class Game {
         this.darkweb = new DarkWeb(this.inventory, this.money);
     }
 
-    startText: string = `  
+    private startText: string = `  
         --------------------------------------------------------------------
 
         '########:::'#######:::'#######::'########:'##:::'##:'####:'########
@@ -57,16 +56,16 @@ export default class Game {
 
     `;
 
-    input = "";
-    inputAttacker = ""
-    inputVirus = "";
-    inputOppo = ""
-    inputItems = "";
-    targetVirus = "";
-    targetItems = "";
-    gameManager = new GameManager(10,10000)
+    private input = "";
+    private inputAttacker = ""
+    private inputVirus = "";
+    private inputOppo = ""
+    private inputItems = "";
+    private targetVirus = "";
+    private targetItems = "";
+    private gameManager = new GameManager(10,10000)
 
-    help = `
+    private help = `
         Welcome to your hacker interface, you can do what you want if you have money !!!
         But becarfule we're watching you :)
         

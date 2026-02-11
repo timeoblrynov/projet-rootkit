@@ -372,29 +372,6 @@ export default class Game {
         }
     }
 
-    /*targetVirusOn() {
-        console.log("\n---------------- YOUR TARGETS ---------------")
-        // Récupérer les targets
-        console.log("---------------------------------------------\n")
-        console.log("[1] : Target 1")
-        console.log("[2] : Target 2")
-        console.log("[0] : Exit \n")
-        this.targetVirus = prompt(this.colorize("Choose a target : ").white) as string;
-        switch (this.inputVirus) {
-            case "1":
-                console.log(`Targets : ${this.targetVirus}`)
-                break;
-            case "2":
-                console.log(`Targets : ${this.targetVirus}`)
-                break;
-            case "0":
-                this.terminal()
-                break;
-            default:
-                console.log(this.colorize(`[ERROR] : You have to choose a target !`).black)
-        }
-    }*/
-
     darkWebOn() {
         let stay = true;
 

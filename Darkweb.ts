@@ -1,7 +1,7 @@
 import { MarketItems } from "./infoMarket.ts";
 import Inventory from "./Inventory.ts";
 import Money from './moneyManagement.ts';
-import Objects from "./Object.ts";
+import MarketObject from "./Object.ts";
 import { parseNumber, confirmPrompt } from "./input.ts";
 
 export default class DarkWeb {
@@ -14,7 +14,7 @@ export default class DarkWeb {
     }
 
     private randomItem(maxItem: number) {
-        const finalItems: Objects[] = []
+        const finalItems: MarketObject[] = []
 
         while (finalItems.length < maxItem) {
             const randomIndex = Math.floor(Math.random() * MarketItems.length)

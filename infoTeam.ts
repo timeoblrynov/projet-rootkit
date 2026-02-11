@@ -12,7 +12,7 @@ export default class InfoTeam{
     public set initTeamT(Nom : string){
         const perso1 = new Character("Albert.E",80,75,70,"all",120);
         this._team.characterList.push(perso1);
-        this._team.btcAmount = 200;
+        this._team.btcAmount = 45;
         this._team.inventoryWeight = 5;
     }
 
@@ -21,7 +21,7 @@ export default class InfoTeam{
         const perso2 = new Character("Stan.G",45,85,60,"att",110);
         const perso3 = new Character("Pedro.D",55,55,40,"def",130);
         this._team.characterList.push(perso1,perso2,perso3);
-        this._team.btcAmount = 100;
+        this._team.btcAmount = 35;
         this._team.inventoryWeight = 10;
     }
 
@@ -32,7 +32,7 @@ export default class InfoTeam{
         const perso4 = new Character("Pachome.D",50,50,50,"def",120);
         const perso5 = new Character("Tiako.G",45,50,55,"def",110);
         this._team.characterList.push(perso1,perso2,perso3,perso4,perso5);
-        this._team.btcAmount = 500;
+        this._team.btcAmount = 60;
         this._team.inventoryWeight = 20;
     }
 

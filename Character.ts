@@ -10,6 +10,7 @@ export default class Character {
 
     currHealth : number;
     maxHealth : number;
+    shieldPoints : number = 0;
 
     isDead : boolean = true;
 
@@ -31,9 +32,9 @@ export default class Character {
         return false
     }
     
-    heal = (obj : Objects) : boolean => {
+    heal = (obj?: Objects) : boolean => {
         let baseHeal = 10
-        if (obj.name != ""){
+        if (obj && obj.name != ""){
             if (obj.type != "heal"){
                 console.error("This item is not a healing object ! You repair your system normaly")
             } else {
@@ -48,16 +49,15 @@ export default class Character {
         return true
     }
 
-    fireWall = (obj : Objects) : boolean => {
-        if (obj.type!="shield"){
+    fireWall = (obj?: Objects) : boolean => {
+        let baseShield = 5
+        if (obj && obj.type!="shield" && obj.type!="def"){
             console.error("This item is not a protective item! You protect it normally.")
-            return false
+        } else if (obj) {
+            baseShield = obj.use()
         }
         const bonusShield = Math.floor(this.intel * 0.2) + Math.floor(this.speed * 0.1)
-        this.currHealth += obj.use() + bonusShield
-        if (this.currHealth>this.maxHealth){
-            this.currHealth = this.maxHealth
-        }
+        this.shieldPoints = Math.max(0, baseShield + bonusShield)
         return true
     }
 
@@ -73,8 +73,9 @@ export default class Character {
     }
 
     takeDamage = (damage : number) : boolean =>{
-        
-        this.currHealth -= damage
+        const mitigated = Math.max(0, damage - this.shieldPoints)
+        this.shieldPoints = Math.max(0, this.shieldPoints - damage)
+        this.currHealth -= mitigated
         this.checkIsDead()
         return true
     }

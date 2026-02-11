@@ -1,4 +1,3 @@
-import { Items } from "./config.ts";
 import { MarketItems } from "./infoMarket.ts";
 import Inventory from "./Inventory.ts";
 import Money from './moneyManagement.ts';

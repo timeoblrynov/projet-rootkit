@@ -14,4 +14,9 @@ export default class Objects {
         this.type = type;
         this.value = value;
     }
+
+    use(): number {
+        return this.value;
+    }
+    
 }

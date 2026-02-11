@@ -1,4 +1,3 @@
-import { Items } from "./config.ts";
 import { MarketItems } from "./infoMarket.ts";
 import Inventory from "./Inventory.ts";
 import Money from './moneyManagement.ts';
@@ -28,62 +27,59 @@ export default class DarkWeb {
     buy() {
         while (true) {
             const itemShop = this.randomItem(3)
+            console.log("\n=== Welcome to the Dark Web - Available Items ===\n");
 
-            console.log("Bienvenue sur le darkweb, voici les items actuellement disponibles :\n");
-
-            console.log(`[0] - Retour`);
+            console.log("[ 0 ] | Back");
             itemShop.forEach((item, index) => {
-                console.log(`[ ${index + 1} ] | { ${item.icon} } - ${item.name} ( ${item.price} btc )`)
+                console.log(`[ ${index + 1} ] | ${item.name} — ${item.price} btc`)
             })
 
-            const userInput = Number(prompt("Veuillez choisir un item a acheter ( rentrer l'id ) :"))
+            const userInput = Number(prompt("Enter the item number to buy (0 to go back): "))
             if (userInput === 0) break;
 
             const itemIndex = userInput - 1
             const item = itemShop[itemIndex];
 
-            if (!item) { console.log("Choix invalide !"); continue };
+            if (!item) { console.log("Invalid choice!"); continue };
 
             const paid = this.money.updateMoney("-", item.price)
 
-            if (!paid) { console.log("Vous n'avez pas assez de bitcoin !"); continue; }
+            if (!paid) { console.log("You don't have enough bitcoins!"); continue; }
 
             this.inventory.updateItem("+", item, 1);
 
-            console.log(`[ ${item.icon} ] - ${item.name} ajouté a votre inventaire !`);
+            console.log(`${item.name} added to your inventory!`);
         }
     }
 
     sell() {
         while (true) {
             if (this.inventory.items.length === 0) {
-                console.log("Vous n'avez aucun item à vendre !");
+                console.log("You have no items to sell!");
                 break;
             }
-
-            console.log("\nVoici vos items disponibles à la vente :\n");
+            console.log("\n=== Items Available to Sell ===\n");
             this.inventory.items.forEach((invItem, index) => {
-                console.log(`[ ${index + 1} ] | { ${invItem.item.icon} } - ${invItem.item.name} ( ${invItem.item.price} btc ) x ${invItem.quantity}`);
+                console.log(`[ ${index + 1} ] | ${invItem.item.name} — ${invItem.item.price} btc x ${invItem.quantity}`);
             });
-            console.log(`[ 0 ] - Retour`);
+            console.log(`[ 0 ] | Back`);
 
-            const userInput = Number(prompt("Quel item souhaitez-vous vendre ? "));
+            const userInput = Number(prompt("Enter the item number to sell (0 to go back): "));
             if (userInput === 0) break;
 
             const itemIndex = userInput - 1;
             const invItem = this.inventory.items[itemIndex];
-            if (!invItem) { console.log("Choix invalide !"); continue; }
+            if (!invItem) { console.log("Invalid choice!"); continue; }
 
             this.inventory.updateItem("-", invItem.item, 1);
             this.money.updateMoney("+", invItem.item.price);
 
-            console.log(`[ ${invItem.item.icon} ] - ${invItem.item.name} vendu pour ${invItem.item.price} btc !`);
+            console.log(`${invItem.item.name} sold for ${invItem.item.price} btc!`);
         }
     }
 
     showStats() {
-        console.log("Vous avez actuellement : ", this.money.currentMoney, " bitcoin(s) !\nVoici votre inventaire :\n");
-        console.log("Voici votre inventaire :");
+        console.log("You currently have:", this.money.currentMoney, "bitcoin(s)!\nYour inventory:");
         this.inventory.showInventory();
     }
 }

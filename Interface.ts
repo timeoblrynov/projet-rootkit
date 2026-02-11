@@ -179,6 +179,7 @@ export default class Game {
         let stay = true;
 
         while (stay) {
+            console.clear()
             console.log("\nBienvenue sur le darkweb !");
             console.log("1 - Acheter un objet du darkweb");
             console.log("2 - Vendre un objet du darkweb");

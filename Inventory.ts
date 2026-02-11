@@ -64,7 +64,7 @@ export default class Inventory {
         }
 
         this.items.forEach(v => {
-            console.log(`- [ ${v.item.icon} ] - ${v.item.name} x${v.quantity}`);
+            console.log(`- ${v.item.name} x${v.quantity}`);
         });
     }
 }

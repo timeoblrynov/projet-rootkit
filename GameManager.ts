@@ -1,6 +1,10 @@
+import { loadEnvFile } from "node:process";
+import Character from "./Character.ts";
+import Objects from "./Object.ts";
+
 export class GameManager {
-    number : number; // The max number
-    time : number; // In Second
+    private number : number; // The max number
+    private time : number; // In Second
 
     constructor(number : number, time : number) {
         this.number = number;
@@ -9,16 +13,11 @@ export class GameManager {
 
     setTimerOn() {
         setTimeout(() => {
-            console.log("Thinks") // Do some thinks
+            console.log("Thinks") // Do something
         }, this.time);
     }
 
-    generateRandomProba() {
-        const al = Math.random() * 10
-        console.log(Math.floor(al));
+    generateRandomProba(num : number) : number{
+        return Math.floor(Math.random() * num)
     }
 }
-
-const virus = new GameManager(10, 5);
-virus.generateRandomProba();
-virus.setTimerOn();

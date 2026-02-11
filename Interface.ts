@@ -35,7 +35,6 @@ export default class Game {
         this.inventory = new Inventory(10)
         this.money = new Money(100)
         this.darkweb = new DarkWeb(this.inventory, this.money);
-        // no persistence: starting with default money and empty inventory
     }
 
     private startText: string = `  
@@ -126,7 +125,6 @@ export default class Game {
     }
 
     chooseEntreprise(){
-        //lancer un choix de cible
         while (true) {
             console.log(this.colorize("Vous pouvez choisir trois entreprise à attaquer différente :").green);
             console.log(this.colorize("1- Pare-Feuillage (Fleuriste)").green);
@@ -180,8 +178,8 @@ export default class Game {
                 case "exit":
                     return
                 case "status":
-                    this.progression(48, false)
-                    this.progression(82, true)
+                    this.progression(100, false)
+                    this.progression(100, true)
                     break;
                 default:
                     console.log(this.colorize(`${this.input} : command not found`).black)
@@ -212,7 +210,6 @@ export default class Game {
     }
 
     oneRoundAdv(){
-        //ligne d'en dessous a compléter pour que l'adversaire attaque avec son objet de base
         if (this.ourTeam.characterList.length === 0 || this.teamAdv.team.characterList.length === 0) {
             return
         }

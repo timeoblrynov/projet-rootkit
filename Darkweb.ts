@@ -59,7 +59,6 @@ export default class DarkWeb {
 
             if (!paid) { console.log("You don't have enough bitcoins!"); continue; }
 
-            // update stock and dynamic price upwards
             if (typeof item.stock === 'number' && item.stock >= 0) {
                 item.stock = Math.max(0, item.stock - qtyInput);
             }
@@ -70,7 +69,6 @@ export default class DarkWeb {
             this.inventory.updateItem("+", item, qtyInput);
 
             console.log(`\n--- RECEIPT ---\nItem: ${item.name}\nQuantity: ${qtyInput}\nTotal: ${totalPrice} btc\nNew price: ${item.price} btc\n----------------\n`);
-                // Persistence and transaction logging removed
         }
     }
 
@@ -104,7 +102,6 @@ export default class DarkWeb {
             this.inventory.updateItem("-", invItem.item, qtyInput);
             this.money.updateMoney("+", totalGain);
 
-            // update stock and dynamic price downwards
             if (typeof invItem.item.stock === 'number' && invItem.item.stock >= 0) {
                 invItem.item.stock = invItem.item.stock + qtyInput;
             }
@@ -112,8 +109,7 @@ export default class DarkWeb {
             const downFactor = Math.max(0.5, 1 - (Math.random() * volS))
             invItem.item.price = Math.max(1, Math.round(invItem.item.price * downFactor));
 
-                console.log(`\n--- RECEIPT ---\nItem: ${invItem.item.name}\nQuantity: ${qtyInput}\nGained: ${totalGain} btc\nNew price: ${invItem.item.price} btc\n----------------\n`);
-                // Persistence and transaction logging removed
+            console.log(`\n--- RECEIPT ---\nItem: ${invItem.item.name}\nQuantity: ${qtyInput}\nGained: ${totalGain} btc\nNew price: ${invItem.item.price} btc\n----------------\n`);
         }
     }
 

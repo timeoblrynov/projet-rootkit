@@ -5,7 +5,7 @@ export default class Objects {
     price: number;
     type: string;
     value: number;
-    stock: number; // -1 for unlimited
+    stock: number;
     rarity: string;
     volatility: number;
 

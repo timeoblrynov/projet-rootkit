@@ -7,12 +7,6 @@ export class GameManager {
         this.time = time * 1000;
     }
 
-    setTimerOn() {
-        setTimeout(() => {
-            console.log("Thinks") // Do something
-        }, this.time);
-    }
-
     generateRandomProba(num : number) : number{
         return Math.floor(Math.random() * num)
     }

@@ -3,8 +3,6 @@ import Inventory from "./Inventory.ts";
 import Money from './moneyManagement.ts';
 import Objects from "./Object.ts";
 import { parseNumber, confirmPrompt } from "./input.ts";
-import { saveStateSync } from "./storage.ts";
-import { logTransactionSync } from "./transactions.ts";
 
 export default class DarkWeb {
     private inventory: Inventory
@@ -72,13 +70,7 @@ export default class DarkWeb {
             this.inventory.updateItem("+", item, qtyInput);
 
             console.log(`\n--- RECEIPT ---\nItem: ${item.name}\nQuantity: ${qtyInput}\nTotal: ${totalPrice} btc\nNew price: ${item.price} btc\n----------------\n`);
-            // persist and log
-            try {
-                saveStateSync(this.money.currentMoney, this.inventory.items.map(i => ({ id: i.item.id, quantity: i.quantity })) )
-                logTransactionSync(`BUY ${item.id} ${item.name} x${qtyInput} for ${totalPrice}btc`)
-            } catch (e) {
-                console.error("Failed to persist after purchase:", e);
-            }
+                // Persistence and transaction logging removed
         }
     }
 
@@ -120,13 +112,8 @@ export default class DarkWeb {
             const downFactor = Math.max(0.5, 1 - (Math.random() * volS))
             invItem.item.price = Math.max(1, Math.round(invItem.item.price * downFactor));
 
-            console.log(`\n--- RECEIPT ---\nItem: ${invItem.item.name}\nQuantity: ${qtyInput}\nGained: ${totalGain} btc\nNew price: ${invItem.item.price} btc\n----------------\n`);
-            try {
-                saveStateSync(this.money.currentMoney, this.inventory.items.map(i => ({ id: i.item.id, quantity: i.quantity })) )
-                logTransactionSync(`SELL ${invItem.item.id} ${invItem.item.name} x${qtyInput} for ${totalGain}btc`)
-            } catch (e) {
-                console.error("Failed to persist after sale:", e);
-            }
+                console.log(`\n--- RECEIPT ---\nItem: ${invItem.item.name}\nQuantity: ${qtyInput}\nGained: ${totalGain} btc\nNew price: ${invItem.item.price} btc\n----------------\n`);
+                // Persistence and transaction logging removed
         }
     }
 

@@ -31,7 +31,7 @@ export default class Team {
     }
 
     btcTransac = ( quantity: number, txType: string ) => {
-        txType === "+" ? this.btcAmount += quantity : console.log("Vous n'avez pas assez de btc !");
+        txType === "+" ? this.btcAmount += quantity : console.log("You don't have enough BTC!");
     }
 
     canBuy = ( totalPrice: number ) => {

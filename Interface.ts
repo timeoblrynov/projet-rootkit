@@ -1,6 +1,7 @@
 import DarkWeb from './Darkweb.ts';
 import Inventory from './Inventory.ts';
 import Money from './moneyManagement.ts';
+import { loadStateSync, restoreInventoryFromSaved } from './storage.ts';
 
 export default class Game {
 
@@ -24,6 +25,19 @@ export default class Game {
         this.inventory = new Inventory(10)
         this.money = new Money(100)
         this.darkweb = new DarkWeb(this.inventory, this.money);
+        // try to restore saved state if present (synchronous)
+        try {
+            const saved = loadStateSync();
+            if (saved) {
+                this.money.currentMoney = saved.money;
+                const restored = restoreInventoryFromSaved(saved.items);
+                // clear current inventory and restore
+                this.inventory.items = restored as any;
+                this.inventory.numberItems = this.inventory.items.length;
+            }
+        } catch {
+            // ignore if run without permissions or file missing
+        }
     }
 
     startText: string = `  
@@ -84,10 +98,10 @@ export default class Game {
     }
 
     chooseTeam() {
-        console.log("Vous pouvez choisir trois équipe différente :")
-        console.log("1- Un petit génie qui s'amuse")
-        console.log("2- Une équipe de hackers clandestins qui ont besoin d'argent pour survivre dans un pays en crise")
-        console.log("3- Un état dictatorial qui veut récupérer de l'argent")
+        console.log("You can choose from three different teams:")
+        console.log("1- A lone genius hacker")
+        console.log("2- An underground hacker crew needing funds")
+        console.log("3- A dictatorial state seeking funds")
     }
 
     terminal() {
@@ -180,12 +194,12 @@ export default class Game {
 
         while (stay) {
             console.clear()
-            console.log("\nBienvenue sur le darkweb !");
-            console.log("1 - Acheter un objet du darkweb");
-            console.log("2 - Vendre un objet du darkweb");
-            console.log("0 - Quitter le darkweb");
+            console.log("\nWelcome to the Dark Web!");
+            console.log("1 - Buy an item from the Dark Web");
+            console.log("2 - Sell an item on the Dark Web");
+            console.log("0 - Exit Dark Web");
 
-            const input = prompt(this.colorize("Choisissez une action : ").white) as string;
+            const input = prompt(this.colorize("Choose an action: ").white) as string;
 
             switch (input) {
                 case "1":
@@ -198,7 +212,7 @@ export default class Game {
                     stay = false;
                     break;
                 default:
-                    console.log(this.colorize("Choix invalide !").red);
+                    console.log(this.colorize("Invalid choice!").red);
             }
         }
     }

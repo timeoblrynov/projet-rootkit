@@ -56,10 +56,10 @@ export default class Inventory {
     }
 
     showInventory() {
-        console.log("Voici votre inventaire :");
+        console.log("Your inventory:");
 
         if (this.items.length === 0) {
-            console.log("Vous n'avez pour le moment aucun item !");
+            console.log("You currently have no items!");
             return;
         }
 

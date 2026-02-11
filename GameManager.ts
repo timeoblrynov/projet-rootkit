@@ -18,11 +18,7 @@ export class GameManager {
     }
 
     generateRandomProba(num : number) : number{
-        let result = 0
-        for (let i=0;i<num;i++){
-            result += Math.floor(Math.random())
-        }
-        return result
+        return Math.floor(Math.random() * num)
     }
 
     ChooseChara(liste : Character[]){

@@ -1,75 +1,117 @@
 import Objects from "./Object.ts";
 export default class Character {
-    name : string
+    private _name : string
 
-    intel : number;
-    power : number;
-    speed : number;
+    private _intel : number;
+    private _power : number;
+    private _speed : number;
 
-    spe : string;
+    private _spe : string;
 
-    currHealth : number;
-    maxHealth : number;
+    private _currHealth : number;
+    private _maxHealth : number;
+    private _shieldPoints : number = 0;
 
-    isDead : boolean = true;
+    private _isDead : boolean = true;
 
     constructor (name : string, intel : number, power : number, speed : number, spe : string, max_health : number){
-        this.name = name
-        this.intel = intel
-        this.power = power
-        this.speed = speed
-        this.spe = spe
-        this.maxHealth = max_health
-        this.currHealth = max_health
+        this._name = name
+        this._intel = intel
+        this._power = power
+        this._speed = speed
+        this._spe = spe
+        this._maxHealth = max_health
+        this._currHealth = max_health
+    }
+
+    get name(): string {
+        return this._name
+    }
+
+    get intel(): number {
+        return this._intel
+    }
+
+    get power(): number {
+        return this._power
+    }
+
+    get speed(): number {
+        return this._speed
+    }
+
+    get spe(): string {
+        return this._spe
+    }
+
+    get currHealth(): number {
+        return this._currHealth
+    }
+
+    get maxHealth(): number {
+        return this._maxHealth
+    }
+
+    get shieldPoints(): number {
+        return this._shieldPoints
+    }
+
+    get isDead(): boolean {
+        return this._isDead
     }
 
     checkIsDead() : boolean {
-        if (this.currHealth <= 0){
-            this.isDead = true
+        if (this._currHealth <= 0){
+            this._isDead = true
             return true
         }
         return false
     }
     
-    heal = (obj : Objects) : boolean => {
-        if (obj.name == ""){
-            this.currHealth += 10
-        } else {
+    heal = (obj?: Objects) : boolean => {
+        let baseHeal = 10
+        if (obj && obj.name != ""){
             if (obj.type != "heal"){
                 console.error("This item is not a healing object ! You repair your system normaly")
-                this.currHealth += 10
             } else {
-                this.currHealth += obj.use()
+                baseHeal = obj.use()
             }
         }
-        if (this.currHealth>this.maxHealth){
-            this.currHealth = this.maxHealth
+        const bonusHeal = Math.floor(this._intel * 0.3) + Math.floor(this._speed * 0.05)
+        this._currHealth += baseHeal + bonusHeal
+        if (this._currHealth>this._maxHealth){
+            this._currHealth = this._maxHealth
         }
         return true
     }
 
-    fireWall = (obj : Objects) : boolean => {
-        if (obj.type!="shield"){
+    fireWall = (obj?: Objects) : boolean => {
+        let baseShield = 5
+        if (obj && obj.type!="shield" && obj.type!="def"){
             console.error("This item is not a protective item! You protect it normally.")
-            return false
-        } else {
-            this.currHealth += obj.use()
-            return true
+        } else if (obj) {
+            baseShield = obj.use()
         }
+        const bonusShield = Math.floor(this._intel * 0.2) + Math.floor(this._speed * 0.1)
+        this._shieldPoints = Math.max(0, baseShield + bonusShield)
+        return true
     }
 
-    assault = (obj : Objects) : number => {
-        if (obj.type!="virus"){
+    assault = (obj?: Objects) : number => {
+        let baseDamage = 5
+        if (!obj || obj.type!="virus"){
             console.error("This item is not a virus ! You use a phising attack")
-            return 5
         } else {
-            return obj.use()
+            baseDamage = obj.use()
         }
+        const bonusDamage = Math.floor(this._power * 0.3) + Math.floor(this._speed * 0.1) + Math.floor(this._intel * 0.05)
+        return Math.max(1, baseDamage + bonusDamage)
     }
 
     takeDamage = (damage : number) : boolean =>{
-        
-        this.currHealth -= damage
+        const mitigated = Math.max(0, damage - this._shieldPoints)
+        this._shieldPoints = Math.max(0, this._shieldPoints - damage)
+        this._currHealth -= mitigated
         this.checkIsDead()
         return true
     }

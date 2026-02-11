@@ -7,15 +7,15 @@ import { saveStateSync } from "./storage.ts";
 import { logTransactionSync } from "./transactions.ts";
 
 export default class DarkWeb {
-    inventory: Inventory
-    money: Money
+    private inventory: Inventory
+    private money: Money
 
     constructor(inventory: Inventory, money: Money) {
         this.inventory = inventory
         this.money = money
     }
 
-    randomItem(maxItem: number) {
+    private randomItem(maxItem: number) {
         const finalItems: Objects[] = []
 
         while (finalItems.length < maxItem) {

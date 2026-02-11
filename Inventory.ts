@@ -7,18 +7,22 @@ type inv = {
 }
 
 export default class Inventory {
-    items: inv[] = [];
-    numberItems: number;
-    maxItems: number;
+    private _items: inv[] = [];
+    private _numberItems: number;
+    private _maxItems: number;
 
     constructor(maxItems: number) {
-        this.items = [],
-        this.numberItems = 0,
-        this.maxItems = maxItems
+        this._items = [],
+        this._numberItems = 0,
+        this._maxItems = maxItems
     };
 
+    get items(): inv[] {
+        return this._items
+    }
+
     addRandomItem(quantity: number = 1) {
-        if (this.numberItems >= this.maxItems) return;
+        if (this._numberItems >= this._maxItems) return;
 
         const randomIndex = Math.floor(Math.random() * MarketItems.length);
         const randomItem = MarketItems[randomIndex];
@@ -29,28 +33,28 @@ export default class Inventory {
     updateItem(type: "+" | "-", item: Objects, quantity: number) {
         if (quantity <= 0) return;
 
-        const index = this.items.findIndex(i => i.item.id === item.id);
+        const index = this._items.findIndex(i => i.item.id === item.id);
         if (type === "+") {
             if (index !== -1) {
-                this.items[index].quantity += quantity;
+                this._items[index].quantity += quantity;
             } else {
-                if (this.numberItems >= this.maxItems) return;
+                if (this._numberItems >= this._maxItems) return;
 
-                this.items.push({
+                this._items.push({
                     item,
                     quantity
                 });
-                this.numberItems++;
+                this._numberItems++;
             }
         }
         if (type === "-") {
             if (index === -1) return;
 
-            this.items[index].quantity -= quantity;
+            this._items[index].quantity -= quantity;
 
-            if (this.items[index].quantity <= 0) {
-                this.items.splice(index, 1);
-                this.numberItems--;
+            if (this._items[index].quantity <= 0) {
+                this._items.splice(index, 1);
+                this._numberItems--;
             }
         }
     }
@@ -58,13 +62,13 @@ export default class Inventory {
     showInventory() {
         console.log("Your inventory:");
 
-        if (this.items.length === 0) {
-            console.log("You currently have no items!");
+        if (this._items.length === 0) {
+            console.log("Vous n'avez pour le moment aucun item !");
             return;
         }
 
-        this.items.forEach(v => {
-            console.log(`- ${v.item.name} x${v.quantity}`);
+        this._items.forEach(v => {
+            console.log(`- [ ${v.item.icon} ] - ${v.item.name} x${v.quantity}`);
         });
     }
 }

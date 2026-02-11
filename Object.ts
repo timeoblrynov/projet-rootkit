@@ -1,21 +1,42 @@
 export default class Objects {
-    id: number;
-    name: string;
-    price: number;
-    type: string;
-    value: number;
-    stock?: number;
-    rarity?: string;
-    volatility?: number; // fraction, e.g. 0.05 for 5%
+    private _id: number;
+    private _name: string;
+    private _icon: string;
+    private _price: number;
+    private _type: string;
+    private _value: number;
 
-    constructor(id: number, name: string, price: number, type: string, value: number, stock: number = -1, rarity: string = "common", volatility: number = 0.05) {
-        this.id = id;
-        this.name = name;
-        this.price = price;
-        this.type = type;
-        this.value = value;
-        this.stock = stock; // -1 means unlimited
-        this.rarity = rarity;
-        this.volatility = volatility;
+    constructor(id: number, name: string, icon: string, price: number, type: string, value: number) {
+        this._id = id;
+        this._name = name;
+        this._icon = icon;
+        this._price = price;
+        this._type = type;
+        this._value = value;
     }
+
+    get id(): number {
+        return this._id;
+    }
+
+    get name(): string {
+        return this._name;
+    }
+
+    get icon(): string {
+        return this._icon;
+    }
+
+    get price(): number {
+        return this._price;
+    }
+
+    get type(): string {
+        return this._type;
+    }
+
+    use(): number {
+        return this._value;
+    }
+    
 }

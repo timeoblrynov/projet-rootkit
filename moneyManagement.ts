@@ -1,18 +1,22 @@
 export default class Money {
-    currentMoney: number;
+    private _currentMoney: number;
 
     constructor( currentMoney: number ) {
-        this.currentMoney = currentMoney
+        this._currentMoney = currentMoney
     };
+
+    get currentMoney(): number {
+        return this._currentMoney
+    }
 
     updateMoney(type: "+" | "-", amount: number) {
         if ( amount <= 0 ) return false;
         if ( type === "+" ) {
-            this.currentMoney += amount
+            this._currentMoney += amount
             return true;
         } else if ( type === "-" ) {
-            if ( this.currentMoney < amount ) return false;
-            this.currentMoney -= amount
+            if ( this._currentMoney < amount ) return false;
+            this._currentMoney -= amount
             return true
         }
         return false

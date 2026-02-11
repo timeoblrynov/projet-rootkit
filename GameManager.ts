@@ -3,8 +3,8 @@ import Character from "./Character.ts";
 import Objects from "./Object.ts";
 
 export class GameManager {
-    number : number; // The max number
-    time : number; // In Second
+    private number : number; // The max number
+    private time : number; // In Second
 
     constructor(number : number, time : number) {
         this.number = number;
@@ -17,9 +17,12 @@ export class GameManager {
         }, this.time);
     }
 
-    generateRandomProba() {
-        const al = Math.random() * 10
-        console.log(Math.floor(al));
+    generateRandomProba(num : number) : number{
+        let result = 0
+        for (let i=0;i<num;i++){
+            result += Math.floor(Math.random())
+        }
+        return result
     }
 
     ChooseChara(liste : Character[]){
@@ -55,7 +58,3 @@ export class GameManager {
         return liste[0]
     }
 }
-
-const virus = new GameManager(10, 5);
-virus.generateRandomProba();
-virus.setTimerOn();

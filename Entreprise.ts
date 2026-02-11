@@ -2,40 +2,47 @@ import Team from "./Team.ts"
 import  Character  from "./Character.ts";
 import { EventEmitter } from "node:stream";
 export class Entreprise {
-    team : Team;
-    difficulty : number; // difficulté sur 10
-    name : string;
-    whereAttack : number
+    private _team : Team;
+    private _difficulty : number; // difficulté sur 10
+    private _name : string;
+    private _whereAttack : number
 
     constructor (team : Team, difficulty : number, name : string, whereAttack : number){
-        this.team = team
-        this.difficulty = difficulty
-        this.name = name
-        this.whereAttack = whereAttack
+        this._team = team
+        this._difficulty = difficulty
+        this._name = name
+        this._whereAttack = whereAttack
     }
 
-    startFight(ourTeam : Team):boolean{
-        let round = 0;
-        while (round<20){
-            let adv : Character;
-            for (const enemie of this.team.characterList){
-                if (enemie.currHealth > 0){
-                    adv = enemie
-                }
-            }
-            ourTeam.Round(adv)
-            if (ourTeam.CheckIsDead()){
-                Game.lose();
-                return false
-            }
-            this.team.Round()
-            if (this.team.CheckIsDead()){
-                Game.win();
-                return true
-            }
-            round++
-        }
-        console.log("You are to slow, "+ this.name + " kicked you out.")
-        return false
+    get team(): Team {
+        return this._team
+    }
+
+    set team(value: Team) {
+        this._team = value
+    }
+
+    get difficulty(): number {
+        return this._difficulty
+    }
+
+    set difficulty(value: number) {
+        this._difficulty = value
+    }
+
+    get name(): string {
+        return this._name
+    }
+
+    set name(value: string) {
+        this._name = value
+    }
+
+    get whereAttack(): number {
+        return this._whereAttack
+    }
+
+    set whereAttack(value: number) {
+        this._whereAttack = value
     }
 }

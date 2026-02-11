@@ -1,0 +1,1954 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gaphor xmlns="https://gaphor.org/model" xmlns:Core="https://gaphor.org/modelinglanguage/Core" xmlns:UML="https://gaphor.org/modelinglanguage/UML" version="4" gaphor-version="3.2.0">
+<model>
+<Core:StyleSheet id="58d6989a-66f8-11ec-b4c8-0456e5e540ed">
+<styleSheet>
+<val>diagram {
+ /* line-style: sloppy 0.3; */
+}
+
+controlflow {
+  dash-style: 0;
+}
+</val>
+</styleSheet>
+</Core:StyleSheet>
+<UML:Package id="58d6c2e8-66f8-11ec-b4c8-0456e5e540ed">
+<name>
+<val>Model Name Here</val>
+</name>
+<nestedPackage>
+<reflist>
+<ref refid="a021290e-71b1-11ec-a409-f47b099bf663"/>
+<ref refid="c254a76c-71b1-11ec-a409-f47b099bf663"/>
+<ref refid="cccf183a-71b1-11ec-a409-f47b099bf663"/>
+<ref refid="f3a82730-71b1-11ec-a409-f47b099bf663"/>
+</reflist>
+</nestedPackage>
+<packagedElement>
+<reflist>
+<ref refid="a021290e-71b1-11ec-a409-f47b099bf663"/>
+<ref refid="c254a76c-71b1-11ec-a409-f47b099bf663"/>
+<ref refid="cccf183a-71b1-11ec-a409-f47b099bf663"/>
+<ref refid="f3a82730-71b1-11ec-a409-f47b099bf663"/>
+</reflist>
+</packagedElement>
+</UML:Package>
+<UML:Package id="a021290e-71b1-11ec-a409-f47b099bf663">
+<name>
+<val>1. Use Cases</val>
+</name>
+<nestingPackage>
+<ref refid="58d6c2e8-66f8-11ec-b4c8-0456e5e540ed"/>
+</nestingPackage>
+<ownedDiagram>
+<reflist>
+<ref refid="0c81912e-71b2-11ec-a409-f47b099bf663"/>
+<ref refid="3132c19a-71b3-11ec-a409-f47b099bf663"/>
+</reflist>
+</ownedDiagram>
+<owningPackage>
+<ref refid="58d6c2e8-66f8-11ec-b4c8-0456e5e540ed"/>
+</owningPackage>
+</UML:Package>
+<UML:Package id="c254a76c-71b1-11ec-a409-f47b099bf663">
+<name>
+<val>2. Domain Analysis</val>
+</name>
+<nestingPackage>
+<ref refid="58d6c2e8-66f8-11ec-b4c8-0456e5e540ed"/>
+</nestingPackage>
+<ownedDiagram>
+<reflist>
+<ref refid="06ecc092-71b4-11ec-a409-f47b099bf663"/>
+</reflist>
+</ownedDiagram>
+<owningPackage>
+<ref refid="58d6c2e8-66f8-11ec-b4c8-0456e5e540ed"/>
+</owningPackage>
+</UML:Package>
+<UML:Package id="cccf183a-71b1-11ec-a409-f47b099bf663">
+<name>
+<val>3. Architectural Design</val>
+</name>
+<nestingPackage>
+<ref refid="58d6c2e8-66f8-11ec-b4c8-0456e5e540ed"/>
+</nestingPackage>
+<ownedDiagram>
+<reflist>
+<ref refid="37edd9b4-71b5-11ec-a409-f47b099bf663"/>
+<ref refid="ad3969b8-71b5-11ec-a409-f47b099bf663"/>
+</reflist>
+</ownedDiagram>
+<ownedType>
+<reflist>
+<ref refid="b73251a0-71b5-11ec-a409-f47b099bf663"/>
+</reflist>
+</ownedType>
+<owningPackage>
+<ref refid="58d6c2e8-66f8-11ec-b4c8-0456e5e540ed"/>
+</owningPackage>
+<packagedElement>
+<reflist>
+<ref refid="b73251a0-71b5-11ec-a409-f47b099bf663"/>
+</reflist>
+</packagedElement>
+</UML:Package>
+<UML:Package id="f3a82730-71b1-11ec-a409-f47b099bf663">
+<name>
+<val>4. Detailed Design</val>
+</name>
+<nestingPackage>
+<ref refid="58d6c2e8-66f8-11ec-b4c8-0456e5e540ed"/>
+</nestingPackage>
+<ownedDiagram>
+<reflist>
+<ref refid="585f224c-71b6-11ec-a409-f47b099bf663"/>
+<ref refid="0b5ba60e-71b7-11ec-a409-f47b099bf663"/>
+</reflist>
+</ownedDiagram>
+<owningPackage>
+<ref refid="58d6c2e8-66f8-11ec-b4c8-0456e5e540ed"/>
+</owningPackage>
+</UML:Package>
+<UML:UseCaseDiagram id="0c81912e-71b2-11ec-a409-f47b099bf663">
+<element>
+<ref refid="a021290e-71b1-11ec-a409-f47b099bf663"/>
+</element>
+<name>
+<val>Use Cases</val>
+</name>
+<ownedPresentation>
+<reflist>
+<ref refid="fe29995e-71b2-11ec-a409-f47b099bf663"/>
+</reflist>
+</ownedPresentation>
+</UML:UseCaseDiagram>
+<UML:Comment id="fe29884c-71b2-11ec-a409-f47b099bf663">
+<body>
+<val>Analyze functional requirements by
+identifying user roles – actors – and
+associating them to their use cases.</val>
+</body>
+<presentation>
+<reflist>
+<ref refid="fe29995e-71b2-11ec-a409-f47b099bf663"/>
+</reflist>
+</presentation>
+</UML:Comment>
+<UML:CommentItem id="fe29995e-71b2-11ec-a409-f47b099bf663">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 93.76953125, 79.1953125)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>258.0</val>
+</width>
+<height>
+<val>110.0</val>
+</height>
+<diagram>
+<ref refid="0c81912e-71b2-11ec-a409-f47b099bf663"/>
+</diagram>
+<subject>
+<ref refid="fe29884c-71b2-11ec-a409-f47b099bf663"/>
+</subject>
+</UML:CommentItem>
+<UML:ActivityDiagram id="3132c19a-71b3-11ec-a409-f47b099bf663">
+<element>
+<ref refid="a021290e-71b1-11ec-a409-f47b099bf663"/>
+</element>
+<name>
+<val>Use Case Scenarios</val>
+</name>
+<ownedPresentation>
+<reflist>
+<ref refid="7ff4998e-71b3-11ec-a409-f47b099bf663"/>
+</reflist>
+</ownedPresentation>
+</UML:ActivityDiagram>
+<UML:Comment id="7ff48ef8-71b3-11ec-a409-f47b099bf663">
+<body>
+<val>Model abstract use case implementation by creating activity diagrams visualizing activity flows for primary and secondary use case scenarios.</val>
+</body>
+<presentation>
+<reflist>
+<ref refid="7ff4998e-71b3-11ec-a409-f47b099bf663"/>
+</reflist>
+</presentation>
+</UML:Comment>
+<UML:CommentItem id="7ff4998e-71b3-11ec-a409-f47b099bf663">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 58.0, 79.0)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>364.0</val>
+</width>
+<height>
+<val>95.0</val>
+</height>
+<diagram>
+<ref refid="3132c19a-71b3-11ec-a409-f47b099bf663"/>
+</diagram>
+<subject>
+<ref refid="7ff48ef8-71b3-11ec-a409-f47b099bf663"/>
+</subject>
+</UML:CommentItem>
+<UML:ClassDiagram id="06ecc092-71b4-11ec-a409-f47b099bf663">
+<element>
+<ref refid="c254a76c-71b1-11ec-a409-f47b099bf663"/>
+</element>
+<name>
+<val>Domain Entities</val>
+</name>
+<ownedPresentation>
+<reflist>
+<ref refid="b2b559de-71b4-11ec-a409-f47b099bf663"/>
+</reflist>
+</ownedPresentation>
+</UML:ClassDiagram>
+<UML:Comment id="b2b54e26-71b4-11ec-a409-f47b099bf663">
+<body>
+<val>Perform domain analysis by modeling domain entities and their relationships using simplified class diagram. This diagram will serve as a visual dictionary of concepts. It will also be a starting point for your design-level data model.</val>
+</body>
+<presentation>
+<reflist>
+<ref refid="b2b559de-71b4-11ec-a409-f47b099bf663"/>
+</reflist>
+</presentation>
+</UML:Comment>
+<UML:CommentItem id="b2b559de-71b4-11ec-a409-f47b099bf663">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 46.015625, 81.69921875)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>400.0</val>
+</width>
+<height>
+<val>100.0</val>
+</height>
+<diagram>
+<ref refid="06ecc092-71b4-11ec-a409-f47b099bf663"/>
+</diagram>
+<subject>
+<ref refid="b2b54e26-71b4-11ec-a409-f47b099bf663"/>
+</subject>
+</UML:CommentItem>
+<UML:PackageDiagram id="37edd9b4-71b5-11ec-a409-f47b099bf663">
+<element>
+<ref refid="cccf183a-71b1-11ec-a409-f47b099bf663"/>
+</element>
+<name>
+<val>Package Dependencies</val>
+</name>
+<ownedPresentation>
+<reflist>
+<ref refid="098cfa2c-71b6-11ec-a409-f47b099bf663"/>
+</reflist>
+</ownedPresentation>
+</UML:PackageDiagram>
+<UML:SequenceDiagram id="ad3969b8-71b5-11ec-a409-f47b099bf663">
+<element>
+<ref refid="cccf183a-71b1-11ec-a409-f47b099bf663"/>
+</element>
+<name>
+<val>Interactions</val>
+</name>
+<ownedPresentation>
+<reflist>
+<ref refid="2d10bd3a-71b6-11ec-a409-f47b099bf663"/>
+</reflist>
+</ownedPresentation>
+</UML:SequenceDiagram>
+<UML:Interaction id="b73251a0-71b5-11ec-a409-f47b099bf663">
+<name>
+<val>Interaction</val>
+</name>
+<owningPackage>
+<ref refid="cccf183a-71b1-11ec-a409-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cccf183a-71b1-11ec-a409-f47b099bf663"/>
+</package>
+</UML:Interaction>
+<UML:Comment id="098cef6e-71b6-11ec-a409-f47b099bf663">
+<body>
+<val>Prepare package dependencies diagram to group your implementation classes in appropriate way. This will help you maintain the code well structured and avoid design flaws such as cyclic dependencies or dependencies on unstable parts</val>
+</body>
+<presentation>
+<reflist>
+<ref refid="098cfa2c-71b6-11ec-a409-f47b099bf663"/>
+</reflist>
+</presentation>
+</UML:Comment>
+<UML:CommentItem id="098cfa2c-71b6-11ec-a409-f47b099bf663">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 106.71484375, 51.49999999999997)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>271.5703125</val>
+</width>
+<height>
+<val>144.0</val>
+</height>
+<diagram>
+<ref refid="37edd9b4-71b5-11ec-a409-f47b099bf663"/>
+</diagram>
+<subject>
+<ref refid="098cef6e-71b6-11ec-a409-f47b099bf663"/>
+</subject>
+</UML:CommentItem>
+<UML:Comment id="2d10b29a-71b6-11ec-a409-f47b099bf663">
+<body>
+<val>Model component interactions for use case scenarios in order to find out new methods in
+existing classes or even new classes with specific responsibilities.</val>
+</body>
+<presentation>
+<reflist>
+<ref refid="2d10bd3a-71b6-11ec-a409-f47b099bf663"/>
+</reflist>
+</presentation>
+</UML:Comment>
+<UML:CommentItem id="2d10bd3a-71b6-11ec-a409-f47b099bf663">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 43.0, 73.0)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>322.0</val>
+</width>
+<height>
+<val>93.0</val>
+</height>
+<diagram>
+<ref refid="ad3969b8-71b5-11ec-a409-f47b099bf663"/>
+</diagram>
+<subject>
+<ref refid="2d10b29a-71b6-11ec-a409-f47b099bf663"/>
+</subject>
+</UML:CommentItem>
+<UML:ClassDiagram id="585f224c-71b6-11ec-a409-f47b099bf663">
+<element>
+<ref refid="f3a82730-71b1-11ec-a409-f47b099bf663"/>
+</element>
+<name>
+<val>Detailed Class Design</val>
+</name>
+<ownedPresentation>
+<reflist>
+<ref refid="6e4703fe-71b6-11ec-a409-f47b099bf663"/>
+</reflist>
+</ownedPresentation>
+</UML:ClassDiagram>
+<UML:Comment id="6e46f7ba-71b6-11ec-a409-f47b099bf663">
+<body>
+<val>Create detailed class diagrams to capture your object-oriented data model.</val>
+</body>
+<presentation>
+<reflist>
+<ref refid="6e4703fe-71b6-11ec-a409-f47b099bf663"/>
+</reflist>
+</presentation>
+</UML:Comment>
+<UML:CommentItem id="6e4703fe-71b6-11ec-a409-f47b099bf663">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 72.0, 76.5)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>215.0</val>
+</width>
+<height>
+<val>76.0</val>
+</height>
+<diagram>
+<ref refid="585f224c-71b6-11ec-a409-f47b099bf663"/>
+</diagram>
+<subject>
+<ref refid="6e46f7ba-71b6-11ec-a409-f47b099bf663"/>
+</subject>
+</UML:CommentItem>
+<UML:ComponentDiagram id="0b5ba60e-71b7-11ec-a409-f47b099bf663">
+<element>
+<ref refid="f3a82730-71b1-11ec-a409-f47b099bf663"/>
+</element>
+<name>
+<val>Implementation Architecture</val>
+</name>
+<ownedPresentation>
+<reflist>
+<ref refid="6203ccac-71b7-11ec-a409-f47b099bf663"/>
+</reflist>
+</ownedPresentation>
+</UML:ComponentDiagram>
+<UML:Comment id="6203b92e-71b7-11ec-a409-f47b099bf663">
+<body>
+<val>Define the major artifacts that manifest implementation of your components. Indicate how they are deployed on hardware nodes, their inter-dependencies and communication protocols.</val>
+</body>
+<presentation>
+<reflist>
+<ref refid="6203ccac-71b7-11ec-a409-f47b099bf663"/>
+</reflist>
+</presentation>
+</UML:Comment>
+<UML:CommentItem id="6203ccac-71b7-11ec-a409-f47b099bf663">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, -7.59375, 75.08984375)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>271.0</val>
+</width>
+<height>
+<val>129.0</val>
+</height>
+<diagram>
+<ref refid="0b5ba60e-71b7-11ec-a409-f47b099bf663"/>
+</diagram>
+<subject>
+<ref refid="6203b92e-71b7-11ec-a409-f47b099bf663"/>
+</subject>
+</UML:CommentItem>
+<UML:ClassDiagram id="2e19d046-076b-11f1-88dc-1dacd15b8fa3">
+<name>
+<val>ROOTKIT The Game</val>
+</name>
+<ownedPresentation>
+<reflist>
+<ref refid="341e165f-076b-11f1-b73c-1dacd15b8fa3"/>
+<ref refid="cd70cf1c-076b-11f1-afcc-1dacd15b8fa3"/>
+<ref refid="3b0dc540-076c-11f1-a541-1dacd15b8fa3"/>
+<ref refid="c8f04837-076c-11f1-8907-1dacd15b8fa3"/>
+<ref refid="1bc79f55-076d-11f1-b56b-1dacd15b8fa3"/>
+<ref refid="b9700877-076d-11f1-bd9c-1dacd15b8fa3"/>
+<ref refid="0bfc6e51-076e-11f1-9b90-1dacd15b8fa3"/>
+<ref refid="3bd22cdf-076e-11f1-80a3-1dacd15b8fa3"/>
+<ref refid="62ce5753-076e-11f1-ab06-1dacd15b8fa3"/>
+<ref refid="782c2cd6-076e-11f1-ae25-1dacd15b8fa3"/>
+</reflist>
+</ownedPresentation>
+</UML:ClassDiagram>
+<UML:Class id="341d215c-076b-11f1-afa3-1dacd15b8fa3">
+<name>
+<val>Character</val>
+</name>
+<ownedAttribute>
+<reflist>
+<ref refid="44e5482e-076b-11f1-872e-1dacd15b8fa3"/>
+<ref refid="488fcff4-076b-11f1-a927-1dacd15b8fa3"/>
+<ref refid="4d7a837e-076b-11f1-a1bc-1dacd15b8fa3"/>
+<ref refid="510aa176-076b-11f1-bd26-1dacd15b8fa3"/>
+<ref refid="540ced20-076b-11f1-bc70-1dacd15b8fa3"/>
+<ref refid="700772f6-076b-11f1-b5eb-1dacd15b8fa3"/>
+<ref refid="732291ca-076b-11f1-bb2b-1dacd15b8fa3"/>
+<ref refid="754b99b3-076b-11f1-8e4d-1dacd15b8fa3"/>
+<ref refid="7898b548-076b-11f1-b073-1dacd15b8fa3"/>
+</reflist>
+</ownedAttribute>
+<ownedOperation>
+<reflist>
+<ref refid="836e34b6-076b-11f1-9a83-1dacd15b8fa3"/>
+<ref refid="8876ef38-076b-11f1-8069-1dacd15b8fa3"/>
+<ref refid="8bff1380-076b-11f1-9e1b-1dacd15b8fa3"/>
+<ref refid="8f879deb-076b-11f1-8b0b-1dacd15b8fa3"/>
+<ref refid="94913819-076b-11f1-a553-1dacd15b8fa3"/>
+<ref refid="980b662f-076b-11f1-9c0d-1dacd15b8fa3"/>
+<ref refid="9be3b2bc-076b-11f1-83d0-1dacd15b8fa3"/>
+<ref refid="a07141a5-076b-11f1-a940-1dacd15b8fa3"/>
+<ref refid="a3928a99-076b-11f1-8ce2-1dacd15b8fa3"/>
+<ref refid="a8fb37a7-076b-11f1-8645-1dacd15b8fa3"/>
+<ref refid="acba902d-076b-11f1-a99a-1dacd15b8fa3"/>
+<ref refid="af87d297-076b-11f1-b49f-1dacd15b8fa3"/>
+<ref refid="b278a27d-076b-11f1-8718-1dacd15b8fa3"/>
+<ref refid="b57d695a-076b-11f1-a367-1dacd15b8fa3"/>
+</reflist>
+</ownedOperation>
+<presentation>
+<reflist>
+<ref refid="341e165f-076b-11f1-b73c-1dacd15b8fa3"/>
+</reflist>
+</presentation>
+</UML:Class>
+<UML:ClassItem id="341e165f-076b-11f1-b73c-1dacd15b8fa3">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 42.286155700683594, 177.97471618652344)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>145.0</val>
+</width>
+<height>
+<val>448.0</val>
+</height>
+<diagram>
+<ref refid="2e19d046-076b-11f1-88dc-1dacd15b8fa3"/>
+</diagram>
+<subject>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</subject>
+</UML:ClassItem>
+<UML:Property id="44e5482e-076b-11f1-872e-1dacd15b8fa3">
+<name>
+<val>_name</val>
+</name>
+<structuredClassifier>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="488fcff4-076b-11f1-a927-1dacd15b8fa3">
+<name>
+<val>_intel</val>
+</name>
+<structuredClassifier>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="4d7a837e-076b-11f1-a1bc-1dacd15b8fa3">
+<name>
+<val>_power</val>
+</name>
+<structuredClassifier>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="510aa176-076b-11f1-bd26-1dacd15b8fa3">
+<name>
+<val>_speed</val>
+</name>
+<structuredClassifier>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="540ced20-076b-11f1-bc70-1dacd15b8fa3">
+<name>
+<val>_spe</val>
+</name>
+<structuredClassifier>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="700772f6-076b-11f1-b5eb-1dacd15b8fa3">
+<name>
+<val>_currHealth</val>
+</name>
+<structuredClassifier>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="732291ca-076b-11f1-bb2b-1dacd15b8fa3">
+<name>
+<val>_maxHealth</val>
+</name>
+<structuredClassifier>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="754b99b3-076b-11f1-8e4d-1dacd15b8fa3">
+<name>
+<val>_shieldPoints</val>
+</name>
+<structuredClassifier>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="7898b548-076b-11f1-b073-1dacd15b8fa3">
+<name>
+<val>_isDead</val>
+</name>
+<structuredClassifier>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Operation id="836e34b6-076b-11f1-9a83-1dacd15b8fa3">
+<class_>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get name</val>
+</name>
+</UML:Operation>
+<UML:Operation id="8876ef38-076b-11f1-8069-1dacd15b8fa3">
+<class_>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get intel</val>
+</name>
+</UML:Operation>
+<UML:Operation id="8bff1380-076b-11f1-9e1b-1dacd15b8fa3">
+<class_>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get power</val>
+</name>
+</UML:Operation>
+<UML:Operation id="8f879deb-076b-11f1-8b0b-1dacd15b8fa3">
+<class_>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get speed</val>
+</name>
+</UML:Operation>
+<UML:Operation id="94913819-076b-11f1-a553-1dacd15b8fa3">
+<class_>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get spe</val>
+</name>
+</UML:Operation>
+<UML:Operation id="980b662f-076b-11f1-9c0d-1dacd15b8fa3">
+<class_>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get currHealth</val>
+</name>
+</UML:Operation>
+<UML:Operation id="9be3b2bc-076b-11f1-83d0-1dacd15b8fa3">
+<class_>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get maxHealth</val>
+</name>
+</UML:Operation>
+<UML:Operation id="a07141a5-076b-11f1-a940-1dacd15b8fa3">
+<class_>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get shieldPoints</val>
+</name>
+</UML:Operation>
+<UML:Operation id="a3928a99-076b-11f1-8ce2-1dacd15b8fa3">
+<class_>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get isDead</val>
+</name>
+</UML:Operation>
+<UML:Operation id="a8fb37a7-076b-11f1-8645-1dacd15b8fa3">
+<class_>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>checkIsDead</val>
+</name>
+</UML:Operation>
+<UML:Operation id="acba902d-076b-11f1-a99a-1dacd15b8fa3">
+<class_>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>heal</val>
+</name>
+</UML:Operation>
+<UML:Operation id="af87d297-076b-11f1-b49f-1dacd15b8fa3">
+<class_>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>fireWall</val>
+</name>
+</UML:Operation>
+<UML:Operation id="b278a27d-076b-11f1-8718-1dacd15b8fa3">
+<class_>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>assault</val>
+</name>
+</UML:Operation>
+<UML:Operation id="b57d695a-076b-11f1-a367-1dacd15b8fa3">
+<class_>
+<ref refid="341d215c-076b-11f1-afa3-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>takeDamage</val>
+</name>
+</UML:Operation>
+<UML:Class id="cd703f72-076b-11f1-9f63-1dacd15b8fa3">
+<name>
+<val>Team</val>
+</name>
+<ownedAttribute>
+<reflist>
+<ref refid="e59b2224-076b-11f1-939a-1dacd15b8fa3"/>
+<ref refid="e8dd0ebc-076b-11f1-af74-1dacd15b8fa3"/>
+<ref refid="eb6c89c4-076b-11f1-8f51-1dacd15b8fa3"/>
+<ref refid="edbd0156-076b-11f1-83f4-1dacd15b8fa3"/>
+</reflist>
+</ownedAttribute>
+<ownedOperation>
+<reflist>
+<ref refid="f3182857-076b-11f1-ba1d-1dacd15b8fa3"/>
+<ref refid="0eec1cbe-076c-11f1-b297-1dacd15b8fa3"/>
+<ref refid="121b6bef-076c-11f1-99f2-1dacd15b8fa3"/>
+<ref refid="165ffd92-076c-11f1-ad48-1dacd15b8fa3"/>
+<ref refid="1a9acd1f-076c-11f1-934c-1dacd15b8fa3"/>
+<ref refid="1eadf1a6-076c-11f1-be0d-1dacd15b8fa3"/>
+<ref refid="231ea602-076c-11f1-9e55-1dacd15b8fa3"/>
+<ref refid="262259ff-076c-11f1-89bd-1dacd15b8fa3"/>
+<ref refid="290a57d0-076c-11f1-8efa-1dacd15b8fa3"/>
+<ref refid="2c117fdd-076c-11f1-be36-1dacd15b8fa3"/>
+<ref refid="2f7adc52-076c-11f1-8e82-1dacd15b8fa3"/>
+<ref refid="324bfa7c-076c-11f1-ab9c-1dacd15b8fa3"/>
+<ref refid="34c19844-076c-11f1-a365-1dacd15b8fa3"/>
+</reflist>
+</ownedOperation>
+<presentation>
+<reflist>
+<ref refid="cd70cf1c-076b-11f1-afcc-1dacd15b8fa3"/>
+</reflist>
+</presentation>
+</UML:Class>
+<UML:ClassItem id="cd70cf1c-076b-11f1-afcc-1dacd15b8fa3">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 218.35214233398438, 177.97471618652344)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>177.0</val>
+</width>
+<height>
+<val>346.0</val>
+</height>
+<diagram>
+<ref refid="2e19d046-076b-11f1-88dc-1dacd15b8fa3"/>
+</diagram>
+<subject>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</subject>
+</UML:ClassItem>
+<UML:Property id="e59b2224-076b-11f1-939a-1dacd15b8fa3">
+<name>
+<val>_characterList</val>
+</name>
+<structuredClassifier>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="e8dd0ebc-076b-11f1-af74-1dacd15b8fa3">
+<name>
+<val>_btcAmount</val>
+</name>
+<structuredClassifier>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="eb6c89c4-076b-11f1-8f51-1dacd15b8fa3">
+<name>
+<val>_objectList</val>
+</name>
+<structuredClassifier>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="edbd0156-076b-11f1-83f4-1dacd15b8fa3">
+<name>
+<val>_inventoryWeight</val>
+</name>
+<structuredClassifier>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Operation id="f3182857-076b-11f1-ba1d-1dacd15b8fa3">
+<class_>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get characterList</val>
+</name>
+</UML:Operation>
+<UML:Operation id="0eec1cbe-076c-11f1-b297-1dacd15b8fa3">
+<class_>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>set characterList</val>
+</name>
+</UML:Operation>
+<UML:Operation id="121b6bef-076c-11f1-99f2-1dacd15b8fa3">
+<class_>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get btcAmount</val>
+</name>
+</UML:Operation>
+<UML:Operation id="165ffd92-076c-11f1-ad48-1dacd15b8fa3">
+<class_>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>set btcAmount</val>
+</name>
+</UML:Operation>
+<UML:Operation id="1a9acd1f-076c-11f1-934c-1dacd15b8fa3">
+<class_>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get objectList</val>
+</name>
+</UML:Operation>
+<UML:Operation id="1eadf1a6-076c-11f1-be0d-1dacd15b8fa3">
+<class_>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>set objectList</val>
+</name>
+</UML:Operation>
+<UML:Operation id="231ea602-076c-11f1-9e55-1dacd15b8fa3">
+<class_>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get inventoryWeight</val>
+</name>
+</UML:Operation>
+<UML:Operation id="262259ff-076c-11f1-89bd-1dacd15b8fa3">
+<class_>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>set inventoryWeight</val>
+</name>
+</UML:Operation>
+<UML:Operation id="290a57d0-076c-11f1-8efa-1dacd15b8fa3">
+<class_>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>showBitcoin</val>
+</name>
+</UML:Operation>
+<UML:Operation id="2c117fdd-076c-11f1-be36-1dacd15b8fa3">
+<class_>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>btcTransac</val>
+</name>
+</UML:Operation>
+<UML:Operation id="2f7adc52-076c-11f1-8e82-1dacd15b8fa3">
+<class_>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>canBuy</val>
+</name>
+</UML:Operation>
+<UML:Operation id="324bfa7c-076c-11f1-ab9c-1dacd15b8fa3">
+<class_>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>Purchase</val>
+</name>
+</UML:Operation>
+<UML:Operation id="34c19844-076c-11f1-a365-1dacd15b8fa3">
+<class_>
+<ref refid="cd703f72-076b-11f1-9f63-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>CheckIsDead</val>
+</name>
+</UML:Operation>
+<UML:Class id="3b0d1bc3-076c-11f1-a13d-1dacd15b8fa3">
+<name>
+<val>InfoTeam</val>
+</name>
+<ownedAttribute>
+<reflist>
+<ref refid="51fa72f9-076c-11f1-ba04-1dacd15b8fa3"/>
+<ref refid="544f703c-076c-11f1-9b3f-1dacd15b8fa3"/>
+</reflist>
+</ownedAttribute>
+<ownedOperation>
+<reflist>
+<ref refid="98e9b48f-076c-11f1-9ca5-1dacd15b8fa3"/>
+<ref refid="9bce03e7-076c-11f1-9ca5-1dacd15b8fa3"/>
+<ref refid="a1eb2307-076c-11f1-b573-1dacd15b8fa3"/>
+<ref refid="a58beb42-076c-11f1-ac22-1dacd15b8fa3"/>
+<ref refid="a9619162-076c-11f1-a0d5-1dacd15b8fa3"/>
+<ref refid="ad7f50c7-076c-11f1-91cb-1dacd15b8fa3"/>
+<ref refid="b4644755-076c-11f1-8864-1dacd15b8fa3"/>
+<ref refid="b8a0c2c1-076c-11f1-a88d-1dacd15b8fa3"/>
+</reflist>
+</ownedOperation>
+<presentation>
+<reflist>
+<ref refid="3b0dc540-076c-11f1-a541-1dacd15b8fa3"/>
+</reflist>
+</presentation>
+</UML:Class>
+<UML:ClassItem id="3b0dc540-076c-11f1-a541-1dacd15b8fa3">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 429.0918884277344, 177.97471618652344)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>139.9080810546875</val>
+</width>
+<height>
+<val>237.02528381347656</val>
+</height>
+<diagram>
+<ref refid="2e19d046-076b-11f1-88dc-1dacd15b8fa3"/>
+</diagram>
+<subject>
+<ref refid="3b0d1bc3-076c-11f1-a13d-1dacd15b8fa3"/>
+</subject>
+</UML:ClassItem>
+<UML:Property id="51fa72f9-076c-11f1-ba04-1dacd15b8fa3">
+<name>
+<val>_team</val>
+</name>
+<structuredClassifier>
+<ref refid="3b0d1bc3-076c-11f1-a13d-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="544f703c-076c-11f1-9b3f-1dacd15b8fa3">
+<name>
+<val>_teamAdv</val>
+</name>
+<structuredClassifier>
+<ref refid="3b0d1bc3-076c-11f1-a13d-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Operation id="98e9b48f-076c-11f1-9ca5-1dacd15b8fa3">
+<class_>
+<ref refid="3b0d1bc3-076c-11f1-a13d-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>set initTeamT</val>
+</name>
+</UML:Operation>
+<UML:Operation id="9bce03e7-076c-11f1-9ca5-1dacd15b8fa3">
+<class_>
+<ref refid="3b0d1bc3-076c-11f1-a13d-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>set initTeamA</val>
+</name>
+</UML:Operation>
+<UML:Operation id="a1eb2307-076c-11f1-b573-1dacd15b8fa3">
+<class_>
+<ref refid="3b0d1bc3-076c-11f1-a13d-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>set initTeamR</val>
+</name>
+</UML:Operation>
+<UML:Operation id="a58beb42-076c-11f1-ac22-1dacd15b8fa3">
+<class_>
+<ref refid="3b0d1bc3-076c-11f1-a13d-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get infoTeam</val>
+</name>
+</UML:Operation>
+<UML:Operation id="a9619162-076c-11f1-a0d5-1dacd15b8fa3">
+<class_>
+<ref refid="3b0d1bc3-076c-11f1-a13d-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>set niv1</val>
+</name>
+</UML:Operation>
+<UML:Operation id="ad7f50c7-076c-11f1-91cb-1dacd15b8fa3">
+<class_>
+<ref refid="3b0d1bc3-076c-11f1-a13d-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>set niv2</val>
+</name>
+</UML:Operation>
+<UML:Operation id="b4644755-076c-11f1-8864-1dacd15b8fa3">
+<class_>
+<ref refid="3b0d1bc3-076c-11f1-a13d-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>set niv3</val>
+</name>
+</UML:Operation>
+<UML:Operation id="b8a0c2c1-076c-11f1-a88d-1dacd15b8fa3">
+<class_>
+<ref refid="3b0d1bc3-076c-11f1-a13d-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get teamAdv</val>
+</name>
+</UML:Operation>
+<UML:Class id="c8ef7914-076c-11f1-ae4e-1dacd15b8fa3">
+<name>
+<val>Entreprise</val>
+</name>
+<ownedAttribute>
+<reflist>
+<ref refid="d6558022-076c-11f1-8ffb-1dacd15b8fa3"/>
+<ref refid="d98eec33-076c-11f1-85c0-1dacd15b8fa3"/>
+<ref refid="dc03be60-076c-11f1-aa8e-1dacd15b8fa3"/>
+<ref refid="de538d4d-076c-11f1-9320-1dacd15b8fa3"/>
+</reflist>
+</ownedAttribute>
+<ownedOperation>
+<reflist>
+<ref refid="e43f5380-076c-11f1-984a-1dacd15b8fa3"/>
+<ref refid="e8a50497-076c-11f1-9992-1dacd15b8fa3"/>
+<ref refid="ed168768-076c-11f1-a5a1-1dacd15b8fa3"/>
+<ref refid="f1fca2cd-076c-11f1-bd18-1dacd15b8fa3"/>
+<ref refid="f52d1e99-076c-11f1-8c0a-1dacd15b8fa3"/>
+<ref refid="f8f7958d-076c-11f1-b133-1dacd15b8fa3"/>
+<ref refid="fc6e90fb-076c-11f1-80aa-1dacd15b8fa3"/>
+<ref refid="ffb55abd-076c-11f1-8fd6-1dacd15b8fa3"/>
+</reflist>
+</ownedOperation>
+<presentation>
+<reflist>
+<ref refid="c8f04837-076c-11f1-8907-1dacd15b8fa3"/>
+</reflist>
+</presentation>
+</UML:Class>
+<UML:ClassItem id="c8f04837-076c-11f1-8907-1dacd15b8fa3">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 605.7758483886719, 177.97471618652344)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>154.0</val>
+</width>
+<height>
+<val>261.0</val>
+</height>
+<diagram>
+<ref refid="2e19d046-076b-11f1-88dc-1dacd15b8fa3"/>
+</diagram>
+<subject>
+<ref refid="c8ef7914-076c-11f1-ae4e-1dacd15b8fa3"/>
+</subject>
+</UML:ClassItem>
+<UML:Property id="d6558022-076c-11f1-8ffb-1dacd15b8fa3">
+<name>
+<val>_team</val>
+</name>
+<structuredClassifier>
+<ref refid="c8ef7914-076c-11f1-ae4e-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="d98eec33-076c-11f1-85c0-1dacd15b8fa3">
+<name>
+<val>_difficulty</val>
+</name>
+<structuredClassifier>
+<ref refid="c8ef7914-076c-11f1-ae4e-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="dc03be60-076c-11f1-aa8e-1dacd15b8fa3">
+<name>
+<val>_name</val>
+</name>
+<structuredClassifier>
+<ref refid="c8ef7914-076c-11f1-ae4e-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="de538d4d-076c-11f1-9320-1dacd15b8fa3">
+<name>
+<val>_whereAttack</val>
+</name>
+<structuredClassifier>
+<ref refid="c8ef7914-076c-11f1-ae4e-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Operation id="e43f5380-076c-11f1-984a-1dacd15b8fa3">
+<class_>
+<ref refid="c8ef7914-076c-11f1-ae4e-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get team</val>
+</name>
+</UML:Operation>
+<UML:Operation id="e8a50497-076c-11f1-9992-1dacd15b8fa3">
+<class_>
+<ref refid="c8ef7914-076c-11f1-ae4e-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>set team</val>
+</name>
+</UML:Operation>
+<UML:Operation id="ed168768-076c-11f1-a5a1-1dacd15b8fa3">
+<class_>
+<ref refid="c8ef7914-076c-11f1-ae4e-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get difficulty</val>
+</name>
+</UML:Operation>
+<UML:Operation id="f1fca2cd-076c-11f1-bd18-1dacd15b8fa3">
+<class_>
+<ref refid="c8ef7914-076c-11f1-ae4e-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>set difficulty</val>
+</name>
+</UML:Operation>
+<UML:Operation id="f52d1e99-076c-11f1-8c0a-1dacd15b8fa3">
+<class_>
+<ref refid="c8ef7914-076c-11f1-ae4e-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get name</val>
+</name>
+</UML:Operation>
+<UML:Operation id="f8f7958d-076c-11f1-b133-1dacd15b8fa3">
+<class_>
+<ref refid="c8ef7914-076c-11f1-ae4e-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>set name</val>
+</name>
+</UML:Operation>
+<UML:Operation id="fc6e90fb-076c-11f1-80aa-1dacd15b8fa3">
+<class_>
+<ref refid="c8ef7914-076c-11f1-ae4e-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get whereAttack</val>
+</name>
+</UML:Operation>
+<UML:Operation id="ffb55abd-076c-11f1-8fd6-1dacd15b8fa3">
+<class_>
+<ref refid="c8ef7914-076c-11f1-ae4e-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>set whereAttack</val>
+</name>
+</UML:Operation>
+<UML:Class id="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3">
+<name>
+<val>Game</val>
+</name>
+<ownedAttribute>
+<reflist>
+<ref refid="2c2610e5-076d-11f1-9e1d-1dacd15b8fa3"/>
+<ref refid="2e2380ca-076d-11f1-91ac-1dacd15b8fa3"/>
+<ref refid="2f9f7457-076d-11f1-a515-1dacd15b8fa3"/>
+<ref refid="5194e116-076d-11f1-8cda-1dacd15b8fa3"/>
+<ref refid="553f8205-076d-11f1-b73d-1dacd15b8fa3"/>
+<ref refid="57824d6c-076d-11f1-bb7e-1dacd15b8fa3"/>
+<ref refid="59c452e3-076d-11f1-a33d-1dacd15b8fa3"/>
+<ref refid="5d1b024a-076d-11f1-a947-1dacd15b8fa3"/>
+<ref refid="5f765557-076d-11f1-95ca-1dacd15b8fa3"/>
+<ref refid="61dec5ca-076d-11f1-81e0-1dacd15b8fa3"/>
+<ref refid="63fd58be-076d-11f1-8a28-1dacd15b8fa3"/>
+<ref refid="666e57c9-076d-11f1-8cac-1dacd15b8fa3"/>
+<ref refid="6895952e-076d-11f1-98a7-1dacd15b8fa3"/>
+<ref refid="6b0e7607-076d-11f1-8378-1dacd15b8fa3"/>
+<ref refid="6de26140-076d-11f1-b3de-1dacd15b8fa3"/>
+<ref refid="70b5c61e-076d-11f1-8b8b-1dacd15b8fa3"/>
+</reflist>
+</ownedAttribute>
+<ownedOperation>
+<reflist>
+<ref refid="74ee6e92-076d-11f1-bccd-1dacd15b8fa3"/>
+<ref refid="77ac70c5-076d-11f1-b3c1-1dacd15b8fa3"/>
+<ref refid="7b46b9a6-076d-11f1-8ed0-1dacd15b8fa3"/>
+<ref refid="7e72d739-076d-11f1-9e2d-1dacd15b8fa3"/>
+<ref refid="818f14e5-076d-11f1-8d7c-1dacd15b8fa3"/>
+<ref refid="8513cef3-076d-11f1-97ed-1dacd15b8fa3"/>
+<ref refid="8a9964eb-076d-11f1-8a52-1dacd15b8fa3"/>
+<ref refid="8c5da83d-076d-11f1-8c02-1dacd15b8fa3"/>
+<ref refid="8f75026a-076d-11f1-b403-1dacd15b8fa3"/>
+<ref refid="926996c9-076d-11f1-9979-1dacd15b8fa3"/>
+<ref refid="9736fa53-076d-11f1-9518-1dacd15b8fa3"/>
+<ref refid="9c1f2c63-076d-11f1-a407-1dacd15b8fa3"/>
+<ref refid="9e7a5f6e-076d-11f1-8466-1dacd15b8fa3"/>
+<ref refid="a4ecd4d0-076d-11f1-a4af-1dacd15b8fa3"/>
+<ref refid="a7fcfef0-076d-11f1-af61-1dacd15b8fa3"/>
+<ref refid="aaebe79f-076d-11f1-be75-1dacd15b8fa3"/>
+<ref refid="ad9a1795-076d-11f1-bd3a-1dacd15b8fa3"/>
+</reflist>
+</ownedOperation>
+<presentation>
+<reflist>
+<ref refid="1bc79f55-076d-11f1-b56b-1dacd15b8fa3"/>
+</reflist>
+</presentation>
+</UML:Class>
+<UML:ClassItem id="1bc79f55-076d-11f1-b56b-1dacd15b8fa3">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 799.0450134277344, 177.97471618652344)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>203.0</val>
+</width>
+<height>
+<val>618.0</val>
+</height>
+<diagram>
+<ref refid="2e19d046-076b-11f1-88dc-1dacd15b8fa3"/>
+</diagram>
+<subject>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</subject>
+</UML:ClassItem>
+<UML:Property id="2c2610e5-076d-11f1-9e1d-1dacd15b8fa3">
+<name>
+<val>ourTeam</val>
+</name>
+<structuredClassifier>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="2e2380ca-076d-11f1-91ac-1dacd15b8fa3">
+<name>
+<val>teamAdv</val>
+</name>
+<structuredClassifier>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="2f9f7457-076d-11f1-a515-1dacd15b8fa3">
+<name>
+<val>infTeam</val>
+</name>
+<structuredClassifier>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="5194e116-076d-11f1-8cda-1dacd15b8fa3">
+<name>
+<val>colorize</val>
+</name>
+<structuredClassifier>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="553f8205-076d-11f1-b73d-1dacd15b8fa3">
+<name>
+<val>inventory</val>
+</name>
+<structuredClassifier>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="57824d6c-076d-11f1-bb7e-1dacd15b8fa3">
+<name>
+<val>money</val>
+</name>
+<structuredClassifier>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="59c452e3-076d-11f1-a33d-1dacd15b8fa3">
+<name>
+<val>darkweb</val>
+</name>
+<structuredClassifier>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="5d1b024a-076d-11f1-a947-1dacd15b8fa3">
+<name>
+<val>input</val>
+</name>
+<structuredClassifier>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="5f765557-076d-11f1-95ca-1dacd15b8fa3">
+<name>
+<val>inputAttacker</val>
+</name>
+<structuredClassifier>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="61dec5ca-076d-11f1-81e0-1dacd15b8fa3">
+<name>
+<val>inputVirus</val>
+</name>
+<structuredClassifier>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="63fd58be-076d-11f1-8a28-1dacd15b8fa3">
+<name>
+<val>inputOppo</val>
+</name>
+<structuredClassifier>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="666e57c9-076d-11f1-8cac-1dacd15b8fa3">
+<name>
+<val>inputItems</val>
+</name>
+<structuredClassifier>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="6895952e-076d-11f1-98a7-1dacd15b8fa3">
+<name>
+<val>targetVirus</val>
+</name>
+<structuredClassifier>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="6b0e7607-076d-11f1-8378-1dacd15b8fa3">
+<name>
+<val>targetItems</val>
+</name>
+<structuredClassifier>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="6de26140-076d-11f1-b3de-1dacd15b8fa3">
+<name>
+<val>gameManager</val>
+</name>
+<structuredClassifier>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="70b5c61e-076d-11f1-8b8b-1dacd15b8fa3">
+<name>
+<val>help</val>
+</name>
+<structuredClassifier>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Operation id="74ee6e92-076d-11f1-bccd-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>start</val>
+</name>
+</UML:Operation>
+<UML:Operation id="77ac70c5-076d-11f1-b3c1-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>chooseTeam</val>
+</name>
+</UML:Operation>
+<UML:Operation id="7b46b9a6-076d-11f1-8ed0-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>chooseEntreprise</val>
+</name>
+</UML:Operation>
+<UML:Operation id="7e72d739-076d-11f1-9e2d-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>terminal</val>
+</name>
+</UML:Operation>
+<UML:Operation id="818f14e5-076d-11f1-8d7c-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>fight</val>
+</name>
+</UML:Operation>
+<UML:Operation id="8513cef3-076d-11f1-97ed-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>oneRoundAdv</val>
+</name>
+</UML:Operation>
+<UML:Operation id="8a9964eb-076d-11f1-8a52-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>oneRoundTeam</val>
+</name>
+</UML:Operation>
+<UML:Operation id="8c5da83d-076d-11f1-8c02-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>darkWebOn</val>
+</name>
+</UML:Operation>
+<UML:Operation id="8f75026a-076d-11f1-b403-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>progression</val>
+</name>
+</UML:Operation>
+<UML:Operation id="926996c9-076d-11f1-9979-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>showRoundStatus</val>
+</name>
+</UML:Operation>
+<UML:Operation id="9736fa53-076d-11f1-9518-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>awardBountyIfDefeated</val>
+</name>
+</UML:Operation>
+<UML:Operation id="9c1f2c63-076d-11f1-a407-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>getAliveCharacters</val>
+</name>
+</UML:Operation>
+<UML:Operation id="9e7a5f6e-076d-11f1-8466-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>promptChoice</val>
+</name>
+</UML:Operation>
+<UML:Operation id="a4ecd4d0-076d-11f1-a4af-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>waitForRound</val>
+</name>
+</UML:Operation>
+<UML:Operation id="a7fcfef0-076d-11f1-af61-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>dead</val>
+</name>
+</UML:Operation>
+<UML:Operation id="aaebe79f-076d-11f1-be75-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>lose</val>
+</name>
+</UML:Operation>
+<UML:Operation id="ad9a1795-076d-11f1-bd3a-1dacd15b8fa3">
+<class_>
+<ref refid="1bc6d0d5-076d-11f1-888f-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>win</val>
+</name>
+</UML:Operation>
+<UML:Class id="b96f56dc-076d-11f1-b64a-1dacd15b8fa3">
+<name>
+<val>GameManager</val>
+</name>
+<ownedAttribute>
+<reflist>
+<ref refid="cdf457b1-076d-11f1-aac3-1dacd15b8fa3"/>
+<ref refid="e6b5c269-076d-11f1-9943-1dacd15b8fa3"/>
+</reflist>
+</ownedAttribute>
+<ownedOperation>
+<reflist>
+<ref refid="dc7dc8f1-076d-11f1-a4e8-1dacd15b8fa3"/>
+<ref refid="eb525b10-076d-11f1-91ba-1dacd15b8fa3"/>
+</reflist>
+</ownedOperation>
+<presentation>
+<reflist>
+<ref refid="b9700877-076d-11f1-bd9c-1dacd15b8fa3"/>
+</reflist>
+</presentation>
+</UML:Class>
+<UML:ClassItem id="b9700877-076d-11f1-bd9c-1dacd15b8fa3">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 1035.8059571650222, 177.97471618652344)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>198.0</val>
+</width>
+<height>
+<val>125.0</val>
+</height>
+<diagram>
+<ref refid="2e19d046-076b-11f1-88dc-1dacd15b8fa3"/>
+</diagram>
+<subject>
+<ref refid="b96f56dc-076d-11f1-b64a-1dacd15b8fa3"/>
+</subject>
+</UML:ClassItem>
+<UML:Property id="cdf457b1-076d-11f1-aac3-1dacd15b8fa3">
+<name>
+<val>number</val>
+</name>
+<structuredClassifier>
+<ref refid="b96f56dc-076d-11f1-b64a-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Operation id="dc7dc8f1-076d-11f1-a4e8-1dacd15b8fa3">
+<class_>
+<ref refid="b96f56dc-076d-11f1-b64a-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>setTimerOn</val>
+</name>
+</UML:Operation>
+<UML:Property id="e6b5c269-076d-11f1-9943-1dacd15b8fa3">
+<name>
+<val>time</val>
+</name>
+<structuredClassifier>
+<ref refid="b96f56dc-076d-11f1-b64a-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Operation id="eb525b10-076d-11f1-91ba-1dacd15b8fa3">
+<class_>
+<ref refid="b96f56dc-076d-11f1-b64a-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>generateRandomProba</val>
+</name>
+</UML:Operation>
+<UML:Class id="0bfb8868-076e-11f1-b303-1dacd15b8fa3">
+<name>
+<val>Objects</val>
+</name>
+<ownedAttribute>
+<reflist>
+<ref refid="13d26d28-076e-11f1-8643-1dacd15b8fa3"/>
+<ref refid="16543a4f-076e-11f1-b235-1dacd15b8fa3"/>
+<ref refid="19f5c22b-076e-11f1-8e1b-1dacd15b8fa3"/>
+<ref refid="1cbe7543-076e-11f1-a141-1dacd15b8fa3"/>
+<ref refid="1f37a207-076e-11f1-9aa2-1dacd15b8fa3"/>
+<ref refid="217ca244-076e-11f1-8295-1dacd15b8fa3"/>
+<ref refid="240c1a9c-076e-11f1-bd98-1dacd15b8fa3"/>
+<ref refid="265fc80c-076e-11f1-a5d2-1dacd15b8fa3"/>
+<ref refid="2968e9b8-076e-11f1-9a1a-1dacd15b8fa3"/>
+</reflist>
+</ownedAttribute>
+<ownedOperation>
+<reflist>
+<ref refid="30c45f48-076e-11f1-8ef7-1dacd15b8fa3"/>
+</reflist>
+</ownedOperation>
+<presentation>
+<reflist>
+<ref refid="0bfc6e51-076e-11f1-9b90-1dacd15b8fa3"/>
+</reflist>
+</presentation>
+</UML:Class>
+<UML:ClassItem id="0bfc6e51-076e-11f1-9b90-1dacd15b8fa3">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 1269.3772462827412, 177.97471618652347)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>100.0</val>
+</width>
+<height>
+<val>227.0</val>
+</height>
+<diagram>
+<ref refid="2e19d046-076b-11f1-88dc-1dacd15b8fa3"/>
+</diagram>
+<subject>
+<ref refid="0bfb8868-076e-11f1-b303-1dacd15b8fa3"/>
+</subject>
+</UML:ClassItem>
+<UML:Property id="13d26d28-076e-11f1-8643-1dacd15b8fa3">
+<name>
+<val>id</val>
+</name>
+<structuredClassifier>
+<ref refid="0bfb8868-076e-11f1-b303-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="16543a4f-076e-11f1-b235-1dacd15b8fa3">
+<name>
+<val>name</val>
+</name>
+<structuredClassifier>
+<ref refid="0bfb8868-076e-11f1-b303-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="19f5c22b-076e-11f1-8e1b-1dacd15b8fa3">
+<name>
+<val>icon?</val>
+</name>
+<structuredClassifier>
+<ref refid="0bfb8868-076e-11f1-b303-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="1cbe7543-076e-11f1-a141-1dacd15b8fa3">
+<name>
+<val>price</val>
+</name>
+<structuredClassifier>
+<ref refid="0bfb8868-076e-11f1-b303-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="1f37a207-076e-11f1-9aa2-1dacd15b8fa3">
+<name>
+<val>type</val>
+</name>
+<structuredClassifier>
+<ref refid="0bfb8868-076e-11f1-b303-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="217ca244-076e-11f1-8295-1dacd15b8fa3">
+<name>
+<val>value</val>
+</name>
+<structuredClassifier>
+<ref refid="0bfb8868-076e-11f1-b303-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="240c1a9c-076e-11f1-bd98-1dacd15b8fa3">
+<name>
+<val>stock</val>
+</name>
+<structuredClassifier>
+<ref refid="0bfb8868-076e-11f1-b303-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="265fc80c-076e-11f1-a5d2-1dacd15b8fa3">
+<name>
+<val>rarity</val>
+</name>
+<structuredClassifier>
+<ref refid="0bfb8868-076e-11f1-b303-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="2968e9b8-076e-11f1-9a1a-1dacd15b8fa3">
+<name>
+<val>volatility</val>
+</name>
+<structuredClassifier>
+<ref refid="0bfb8868-076e-11f1-b303-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Operation id="30c45f48-076e-11f1-8ef7-1dacd15b8fa3">
+<class_>
+<ref refid="0bfb8868-076e-11f1-b303-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>use</val>
+</name>
+</UML:Operation>
+<UML:Class id="3bd1e9c7-076e-11f1-a774-1dacd15b8fa3">
+<name>
+<val>Inventory</val>
+</name>
+<ownedAttribute>
+<reflist>
+<ref refid="4732e69b-076e-11f1-ae73-1dacd15b8fa3"/>
+<ref refid="49a138ac-076e-11f1-ab14-1dacd15b8fa3"/>
+<ref refid="4d06888b-076e-11f1-b8f2-1dacd15b8fa3"/>
+</reflist>
+</ownedAttribute>
+<ownedOperation>
+<reflist>
+<ref refid="539742d7-076e-11f1-8e83-1dacd15b8fa3"/>
+<ref refid="56faac79-076e-11f1-ad65-1dacd15b8fa3"/>
+<ref refid="5a716c89-076e-11f1-a9f3-1dacd15b8fa3"/>
+<ref refid="5d930ecc-076e-11f1-8983-1dacd15b8fa3"/>
+</reflist>
+</ownedOperation>
+<presentation>
+<reflist>
+<ref refid="3bd22cdf-076e-11f1-80a3-1dacd15b8fa3"/>
+</reflist>
+</presentation>
+</UML:Class>
+<UML:ClassItem id="3bd22cdf-076e-11f1-80a3-1dacd15b8fa3">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 1407.6180372335145, 177.97471618652344)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>152.0</val>
+</width>
+<height>
+<val>176.0</val>
+</height>
+<diagram>
+<ref refid="2e19d046-076b-11f1-88dc-1dacd15b8fa3"/>
+</diagram>
+<subject>
+<ref refid="3bd1e9c7-076e-11f1-a774-1dacd15b8fa3"/>
+</subject>
+</UML:ClassItem>
+<UML:Property id="4732e69b-076e-11f1-ae73-1dacd15b8fa3">
+<name>
+<val>_items</val>
+</name>
+<structuredClassifier>
+<ref refid="3bd1e9c7-076e-11f1-a774-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="49a138ac-076e-11f1-ab14-1dacd15b8fa3">
+<name>
+<val>_numberItems</val>
+</name>
+<structuredClassifier>
+<ref refid="3bd1e9c7-076e-11f1-a774-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="4d06888b-076e-11f1-b8f2-1dacd15b8fa3">
+<name>
+<val>_maxItems</val>
+</name>
+<structuredClassifier>
+<ref refid="3bd1e9c7-076e-11f1-a774-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Operation id="539742d7-076e-11f1-8e83-1dacd15b8fa3">
+<class_>
+<ref refid="3bd1e9c7-076e-11f1-a774-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get items</val>
+</name>
+</UML:Operation>
+<UML:Operation id="56faac79-076e-11f1-ad65-1dacd15b8fa3">
+<class_>
+<ref refid="3bd1e9c7-076e-11f1-a774-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>addRandomItem</val>
+</name>
+</UML:Operation>
+<UML:Operation id="5a716c89-076e-11f1-a9f3-1dacd15b8fa3">
+<class_>
+<ref refid="3bd1e9c7-076e-11f1-a774-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>updateItem</val>
+</name>
+</UML:Operation>
+<UML:Operation id="5d930ecc-076e-11f1-8983-1dacd15b8fa3">
+<class_>
+<ref refid="3bd1e9c7-076e-11f1-a774-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>showInventory</val>
+</name>
+</UML:Operation>
+<UML:Class id="62cd5299-076e-11f1-8202-1dacd15b8fa3">
+<name>
+<val>Money</val>
+</name>
+<ownedAttribute>
+<reflist>
+<ref refid="6a8536f0-076e-11f1-9acd-1dacd15b8fa3"/>
+</reflist>
+</ownedAttribute>
+<ownedOperation>
+<reflist>
+<ref refid="6f6707b4-076e-11f1-bcca-1dacd15b8fa3"/>
+<ref refid="728a3988-076e-11f1-ab08-1dacd15b8fa3"/>
+</reflist>
+</ownedOperation>
+<presentation>
+<reflist>
+<ref refid="62ce5753-076e-11f1-ab06-1dacd15b8fa3"/>
+</reflist>
+</presentation>
+</UML:Class>
+<UML:ClassItem id="62ce5753-076e-11f1-ab06-1dacd15b8fa3">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 1603.5503745040319, 177.97471618652344)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>159.0</val>
+</width>
+<height>
+<val>108.0</val>
+</height>
+<diagram>
+<ref refid="2e19d046-076b-11f1-88dc-1dacd15b8fa3"/>
+</diagram>
+<subject>
+<ref refid="62cd5299-076e-11f1-8202-1dacd15b8fa3"/>
+</subject>
+</UML:ClassItem>
+<UML:Property id="6a8536f0-076e-11f1-9acd-1dacd15b8fa3">
+<name>
+<val>_currentMoney</val>
+</name>
+<structuredClassifier>
+<ref refid="62cd5299-076e-11f1-8202-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Operation id="6f6707b4-076e-11f1-bcca-1dacd15b8fa3">
+<class_>
+<ref refid="62cd5299-076e-11f1-8202-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>get currentMoney</val>
+</name>
+</UML:Operation>
+<UML:Operation id="728a3988-076e-11f1-ab08-1dacd15b8fa3">
+<class_>
+<ref refid="62cd5299-076e-11f1-8202-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>updateMoney</val>
+</name>
+</UML:Operation>
+<UML:Class id="782b89a5-076e-11f1-9c3a-1dacd15b8fa3">
+<name>
+<val>DarkWeb</val>
+</name>
+<ownedAttribute>
+<reflist>
+<ref refid="801f6c8f-076e-11f1-a6b3-1dacd15b8fa3"/>
+<ref refid="816527cb-076e-11f1-adde-1dacd15b8fa3"/>
+</reflist>
+</ownedAttribute>
+<ownedOperation>
+<reflist>
+<ref refid="853f7db5-076e-11f1-9e81-1dacd15b8fa3"/>
+<ref refid="88fdb697-076e-11f1-b22f-1dacd15b8fa3"/>
+<ref refid="8f3726d3-076e-11f1-8f20-1dacd15b8fa3"/>
+<ref refid="9280f829-076e-11f1-8d3c-1dacd15b8fa3"/>
+</reflist>
+</ownedOperation>
+<presentation>
+<reflist>
+<ref refid="782c2cd6-076e-11f1-ae25-1dacd15b8fa3"/>
+</reflist>
+</presentation>
+</UML:Class>
+<UML:ClassItem id="782c2cd6-076e-11f1-ae25-1dacd15b8fa3">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 1796.9864375589807, 177.97471618652344)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>122.0</val>
+</width>
+<height>
+<val>159.0</val>
+</height>
+<diagram>
+<ref refid="2e19d046-076b-11f1-88dc-1dacd15b8fa3"/>
+</diagram>
+<subject>
+<ref refid="782b89a5-076e-11f1-9c3a-1dacd15b8fa3"/>
+</subject>
+</UML:ClassItem>
+<UML:Property id="801f6c8f-076e-11f1-a6b3-1dacd15b8fa3">
+<name>
+<val>inventory</val>
+</name>
+<structuredClassifier>
+<ref refid="782b89a5-076e-11f1-9c3a-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Property id="816527cb-076e-11f1-adde-1dacd15b8fa3">
+<name>
+<val>money</val>
+</name>
+<structuredClassifier>
+<ref refid="782b89a5-076e-11f1-9c3a-1dacd15b8fa3"/>
+</structuredClassifier>
+</UML:Property>
+<UML:Operation id="853f7db5-076e-11f1-9e81-1dacd15b8fa3">
+<class_>
+<ref refid="782b89a5-076e-11f1-9c3a-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>randomItem</val>
+</name>
+</UML:Operation>
+<UML:Operation id="88fdb697-076e-11f1-b22f-1dacd15b8fa3">
+<class_>
+<ref refid="782b89a5-076e-11f1-9c3a-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>buy</val>
+</name>
+</UML:Operation>
+<UML:Operation id="8f3726d3-076e-11f1-8f20-1dacd15b8fa3">
+<class_>
+<ref refid="782b89a5-076e-11f1-9c3a-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>sell</val>
+</name>
+</UML:Operation>
+<UML:Operation id="9280f829-076e-11f1-8d3c-1dacd15b8fa3">
+<class_>
+<ref refid="782b89a5-076e-11f1-9c3a-1dacd15b8fa3"/>
+</class_>
+<name>
+<val>showStats</val>
+</name>
+</UML:Operation>
+</model>
+</gaphor>

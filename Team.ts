@@ -82,10 +82,6 @@ export default class Team {
         }
     }
 
-    Round (adv : Character){
-        //fonction prise en charge par les classes enfants : TeamAdv et OurTeam
-    }
-
     CheckIsDead (): boolean{
         let count = 0;
         for (let i = 0; i < this._characterList.length; i++){

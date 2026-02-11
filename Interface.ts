@@ -1,6 +1,5 @@
 // deno-lint-ignore-file no-fallthrough no-cond-assign
 import { log } from "node:console";
-import OurTeam from "./OurTeam.ts";
 import Team from "./Team.ts";
 import Character from "./Character.ts";
 import InfoTeam from "./infoTeam.ts";

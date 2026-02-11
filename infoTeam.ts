@@ -1,12 +1,11 @@
 import Character from "./Character.ts";
 import { Entreprise } from "./Entreprise.ts";
-import OurTeam from "./OurTeam.ts";
 import Team from "./Team.ts";
 import Objects from "./Object.ts";
 
 export default class InfoTeam{
 
-    private _team : OurTeam = new OurTeam([],0,[],0);
+    private _team : Team = new Team([],0,[],0);
     private _teamAdv : Entreprise = new Entreprise(new Team([],0,[],0),0,"",0)
 
     public set initTeamT(Nom : string){
